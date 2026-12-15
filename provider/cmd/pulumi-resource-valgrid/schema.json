@@ -1,0 +1,1002 @@
+{
+    "name": "valgrid",
+    "displayName": "Valgrid",
+    "description": "A Pulumi package for managing Valgrid internal DNS: namespaces, zones, records, agents, teams, users and API tokens.",
+    "keywords": [
+        "valgrid",
+        "dns",
+        "internal dns",
+        "category/network"
+    ],
+    "homepage": "https://valgrid.io",
+    "license": "Apache-2.0",
+    "attribution": "This Pulumi package is based on the [`valgrid` Terraform Provider](https://github.com/valgridhq/terraform-provider-valgrid).",
+    "repository": "https://github.com/valgridhq/pulumi-valgrid",
+    "logoUrl": "https://raw.githubusercontent.com/valgridhq/pulumi-valgrid/main/docs/valgrid-icon.png",
+    "pluginDownloadURL": "github://api.github.com/valgridhq/pulumi-valgrid",
+    "publisher": "Valgrid",
+    "meta": {
+        "moduleFormat": "(.*)(?:/[^/]*)"
+    },
+    "language": {
+        "csharp": {
+            "packageReferences": {
+                "Pulumi": "3.*"
+            },
+            "compatibility": "tfbridge20",
+            "rootNamespace": "Valgridhq",
+            "respectSchemaVersion": true
+        },
+        "go": {
+            "importBasePath": "github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid",
+            "generateResourceContainerTypes": true,
+            "generateExtraInputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "nodejs": {
+            "packageName": "@valgridhq/pulumi-valgrid",
+            "packageDescription": "A Pulumi package for managing Valgrid internal DNS: namespaces, zones, records, agents, teams, users and API tokens.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/valgridhq/terraform-provider-valgrid)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-valgrid` repo](https://github.com/valgridhq/pulumi-valgrid/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-valgrid` repo](https://github.com/valgridhq/terraform-provider-valgrid/issues).",
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "python": {
+            "packageName": "pulumi_valgrid",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/valgridhq/terraform-provider-valgrid)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-valgrid` repo](https://github.com/valgridhq/pulumi-valgrid/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-valgrid` repo](https://github.com/valgridhq/terraform-provider-valgrid/issues).",
+            "compatibility": "tfbridge20",
+            "respectSchemaVersion": true,
+            "pyproject": {
+                "enabled": true
+            }
+        }
+    },
+    "config": {
+        "variables": {
+            "apiKey": {
+                "type": "string",
+                "description": "Valgrid API token. Defaults to the `VALGRID_API_KEY` environment variable. The token's permissions limit what the provider can manage.",
+                "defaultInfo": {
+                    "environment": [
+                        "VALGRID_API_KEY"
+                    ]
+                },
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "URL of the Valgrid API. Defaults to the `VALGRID_API_URL` environment variable, then to `https://api.valgrid.io`.",
+                "defaultInfo": {
+                    "environment": [
+                        "VALGRID_API_URL"
+                    ]
+                }
+            }
+        }
+    },
+    "types": {
+        "valgrid:index/ZoneSoa:ZoneSoa": {
+            "properties": {
+                "expire": {
+                    "type": "integer",
+                    "description": "Expire time in seconds.\n"
+                },
+                "hostmaster": {
+                    "type": "string",
+                    "description": "Hostmaster mailbox in DNS form, such as `hostmaster.corp.internal`.\n"
+                },
+                "minimum": {
+                    "type": "integer",
+                    "description": "Negative caching TTL in seconds.\n"
+                },
+                "primaryNs": {
+                    "type": "string",
+                    "description": "Primary name server.\n"
+                },
+                "refresh": {
+                    "type": "integer",
+                    "description": "Refresh interval in seconds.\n"
+                },
+                "retry": {
+                    "type": "integer",
+                    "description": "Retry interval in seconds.\n"
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "TTL of the SOA record in seconds.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "expire",
+                        "hostmaster",
+                        "minimum",
+                        "primaryNs",
+                        "refresh",
+                        "retry",
+                        "ttl"
+                    ]
+                }
+            }
+        },
+        "valgrid:index/getZoneSoa:getZoneSoa": {
+            "properties": {
+                "expire": {
+                    "type": "integer",
+                    "description": "Expire time in seconds.\n"
+                },
+                "hostmaster": {
+                    "type": "string",
+                    "description": "Hostmaster mailbox in DNS form.\n"
+                },
+                "minimum": {
+                    "type": "integer",
+                    "description": "Negative caching TTL in seconds.\n"
+                },
+                "primaryNs": {
+                    "type": "string",
+                    "description": "Primary name server.\n"
+                },
+                "refresh": {
+                    "type": "integer",
+                    "description": "Refresh interval in seconds.\n"
+                },
+                "retry": {
+                    "type": "integer",
+                    "description": "Retry interval in seconds.\n"
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "TTL of the SOA record in seconds.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "expire",
+                "hostmaster",
+                "minimum",
+                "primaryNs",
+                "refresh",
+                "retry",
+                "ttl"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        }
+    },
+    "provider": {
+        "description": "The provider type for the valgrid package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
+        "properties": {
+            "apiKey": {
+                "type": "string",
+                "description": "Valgrid API token. Defaults to the `VALGRID_API_KEY` environment variable. The token's permissions limit what the provider can manage.",
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "URL of the Valgrid API. Defaults to the `VALGRID_API_URL` environment variable, then to `https://api.valgrid.io`."
+            }
+        },
+        "inputProperties": {
+            "apiKey": {
+                "type": "string",
+                "description": "Valgrid API token. Defaults to the `VALGRID_API_KEY` environment variable. The token's permissions limit what the provider can manage.",
+                "defaultInfo": {
+                    "environment": [
+                        "VALGRID_API_KEY"
+                    ]
+                },
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "URL of the Valgrid API. Defaults to the `VALGRID_API_URL` environment variable, then to `https://api.valgrid.io`.",
+                "defaultInfo": {
+                    "environment": [
+                        "VALGRID_API_URL"
+                    ]
+                }
+            }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:valgrid/terraformConfig"
+        }
+    },
+    "resources": {
+        "valgrid:index/agent:Agent": {
+            "description": "Registers a DNS agent for a namespace. The agent uses \u003cspan pulumi-lang-nodejs=\"`credential`\" pulumi-lang-dotnet=\"`Credential`\" pulumi-lang-go=\"`credential`\" pulumi-lang-python=\"`credential`\" pulumi-lang-yaml=\"`credential`\" pulumi-lang-java=\"`credential`\" pulumi-lang-hcl=\"`credential`\"\u003e`credential`\u003c/span\u003e to fetch the namespace's configuration and render zone files for BIND or CoreDNS. Deleting the resource revokes the credential; replace the resource (`pulumi up -replace`) to rotate it.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as kubernetes from \"@pulumi/kubernetes\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst dc1 = new valgrid.Agent(\"dc1\", {\n    namespaceId: valgrid_namespace.production.id,\n    name: \"dc1-bind\",\n});\n// Hand the credential to the agent, for example as a Kubernetes secret.\nconst valgridAgent = new kubernetes.index.Kubernetes_secret(\"valgridAgent\", {\n    metadata: [{\n        name: \"valgrid-agent\",\n        namespace: \"dns\",\n    }],\n    data: {\n        token: dc1.credential,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_kubernetes as kubernetes\nimport pulumi_valgrid as valgrid\n\ndc1 = valgrid.Agent(\"dc1\",\n    namespace_id=valgrid_namespace[\"production\"][\"id\"],\n    name=\"dc1-bind\")\n# Hand the credential to the agent, for example as a Kubernetes secret.\nvalgrid_agent = kubernetes.Kubernetes_secret(\"valgridAgent\",\n    metadata=[{\n        name: valgrid-agent,\n        namespace: dns,\n    }],\n    data={\n        token: dc1.credential,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Kubernetes = Pulumi.Kubernetes;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var dc1 = new Valgrid.Agent(\"dc1\", new()\n    {\n        NamespaceId = valgrid_namespace.Production.Id,\n        Name = \"dc1-bind\",\n    });\n\n    // Hand the credential to the agent, for example as a Kubernetes secret.\n    var valgridAgent = new Kubernetes.Kubernetes_secret(\"valgridAgent\", new()\n    {\n        Metadata = new[]\n        {\n            \n            {\n                { \"name\", \"valgrid-agent\" },\n                { \"namespace\", \"dns\" },\n            },\n        },\n        Data = \n        {\n            { \"token\", dc1.Credential },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-kubernetes/sdk/go/kubernetes\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tdc1, err := valgrid.NewAgent(ctx, \"dc1\", \u0026valgrid.AgentArgs{\n\t\t\tNamespaceId: pulumi.Any(valgrid_namespace.Production.Id),\n\t\t\tName:        pulumi.String(\"dc1-bind\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Hand the credential to the agent, for example as a Kubernetes secret.\n\t\t_, err = kubernetes.NewKubernetes_secret(ctx, \"valgridAgent\", \u0026kubernetes.Kubernetes_secretArgs{\n\t\t\tMetadata: []map[string]string{\n\t\t\t\t{\n\t\t\t\t\t\"name\":      \"valgrid-agent\",\n\t\t\t\t\t\"namespace\": \"dns\",\n\t\t\t\t},\n\t\t\t},\n\t\t\tData: pulumi.StringMap{\n\t\t\t\t\"token\": dc1.Credential,\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Agent;\nimport com.pulumi.valgrid.AgentArgs;\nimport com.pulumi.kubernetes.Kubernetes_secret;\nimport com.pulumi.kubernetes.Kubernetes_secretArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var dc1 = new Agent(\"dc1\", AgentArgs.builder()\n            .namespaceId(valgrid_namespace.get(\"production\").get(\"id\"))\n            .name(\"dc1-bind\")\n            .build());\n\n        // Hand the credential to the agent, for example as a Kubernetes secret.\n        var valgridAgent = new Kubernetes_secret(\"valgridAgent\", Kubernetes_secretArgs.builder()\n            .metadata(Arrays.asList(Map.ofEntries(\n                Map.entry(\"name\", \"valgrid-agent\"),\n                Map.entry(\"namespace\", \"dns\")\n            )))\n            .data(Map.of(\"token\", dc1.credential()))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dc1:\n    type: valgrid:Agent\n    properties:\n      namespaceId: ${valgrid_namespace.production.id}\n      name: dc1-bind\n  # Hand the credential to the agent, for example as a Kubernetes secret.\n  valgridAgent:\n    type: kubernetes:kubernetes_secret\n    properties:\n      metadata:\n        - name: valgrid-agent\n          namespace: dns\n      data:\n        token: ${dc1.credential}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImported agents have an empty credential.\n\n```sh\n$ pulumi import valgrid:index/agent:Agent dc1 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f06\n```\n\n",
+            "properties": {
+                "credential": {
+                    "type": "string",
+                    "description": "Bearer credential of the agent (`vga_…`). Valgrid shows it only once, so it is kept in the Pulumi state as a secret. It is empty for imported agents.\n",
+                    "secret": true
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Agent name, unique in the namespace, such as the host it runs on.\n"
+                },
+                "namespaceId": {
+                    "type": "string",
+                    "description": "Namespace whose configuration the agent serves. Changing it registers a new agent.\n"
+                }
+            },
+            "required": [
+                "credential",
+                "name",
+                "namespaceId"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "Agent name, unique in the namespace, such as the host it runs on.\n"
+                },
+                "namespaceId": {
+                    "type": "string",
+                    "description": "Namespace whose configuration the agent serves. Changing it registers a new agent.\n"
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "namespaceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Agent resources.\n",
+                "properties": {
+                    "credential": {
+                        "type": "string",
+                        "description": "Bearer credential of the agent (`vga_…`). Valgrid shows it only once, so it is kept in the Pulumi state as a secret. It is empty for imported agents.\n",
+                        "secret": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Agent name, unique in the namespace, such as the host it runs on.\n"
+                    },
+                    "namespaceId": {
+                        "type": "string",
+                        "description": "Namespace whose configuration the agent serves. Changing it registers a new agent.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/apiToken:ApiToken": {
+            "description": "An API token for automation, such as a CI job. The token belongs to the user of the provider's own API token, and its permissions must be a subset of that token's. A token that has expired or was revoked is created again on the next apply.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst ci = new valgrid.ApiToken(\"ci\", {\n    description: \"Deploy pipeline\",\n    permissions: [\n        \"zone:read\",\n        \"zone:write\",\n    ],\n    expiresAt: \"2027-06-30T00:00:00Z\",\n});\nexport const ciToken = ci.credential;\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nci = valgrid.ApiToken(\"ci\",\n    description=\"Deploy pipeline\",\n    permissions=[\n        \"zone:read\",\n        \"zone:write\",\n    ],\n    expires_at=\"2027-06-30T00:00:00Z\")\npulumi.export(\"ciToken\", ci.credential)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ci = new Valgrid.ApiToken(\"ci\", new()\n    {\n        Description = \"Deploy pipeline\",\n        Permissions = new[]\n        {\n            \"zone:read\",\n            \"zone:write\",\n        },\n        ExpiresAt = \"2027-06-30T00:00:00Z\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"ciToken\"] = ci.Credential,\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tci, err := valgrid.NewApiToken(ctx, \"ci\", \u0026valgrid.ApiTokenArgs{\n\t\t\tDescription: pulumi.String(\"Deploy pipeline\"),\n\t\t\tPermissions: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"zone:read\"),\n\t\t\t\tpulumi.String(\"zone:write\"),\n\t\t\t},\n\t\t\tExpiresAt: pulumi.String(\"2027-06-30T00:00:00Z\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"ciToken\", ci.Credential)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ApiToken;\nimport com.pulumi.valgrid.ApiTokenArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var ci = new ApiToken(\"ci\", ApiTokenArgs.builder()\n            .description(\"Deploy pipeline\")\n            .permissions(            \n                \"zone:read\",\n                \"zone:write\")\n            .expiresAt(\"2027-06-30T00:00:00Z\")\n            .build());\n\n        ctx.export(\"ciToken\", ci.credential());\n    }\n}\n```\n```yaml\nresources:\n  ci:\n    type: valgrid:ApiToken\n    properties:\n      description: Deploy pipeline\n      permissions:\n        - zone:read\n        - zone:write\n      expiresAt: 2027-06-30T00:00:00Z\noutputs:\n  ciToken: ${ci.credential}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImported tokens have an empty credential.\n\n```sh\n$ pulumi import valgrid:index/apiToken:ApiToken ci 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07\n```\n\n",
+            "properties": {
+                "credential": {
+                    "type": "string",
+                    "description": "Bearer credential of the token. Valgrid shows it only once, so it is kept in the Pulumi state as a secret. It is empty for imported tokens.\n",
+                    "secret": true
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the token is for.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When the token expires, in RFC 3339 form such as `2027-06-30T00:00:00Z`. Defaults to 30 days after creation; at most one year ahead. Changing it creates a new token.\n"
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permissions of the token, such as `zone:read` and `zone:write`. Changing them creates a new token.\n"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "User the token belongs to.\n"
+                }
+            },
+            "required": [
+                "credential",
+                "description",
+                "expiresAt",
+                "permissions",
+                "userId"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the token is for.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When the token expires, in RFC 3339 form such as `2027-06-30T00:00:00Z`. Defaults to 30 days after creation; at most one year ahead. Changing it creates a new token.\n"
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permissions of the token, such as `zone:read` and `zone:write`. Changing them creates a new token.\n"
+                }
+            },
+            "requiredInputs": [
+                "permissions"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ApiToken resources.\n",
+                "properties": {
+                    "credential": {
+                        "type": "string",
+                        "description": "Bearer credential of the token. Valgrid shows it only once, so it is kept in the Pulumi state as a secret. It is empty for imported tokens.\n",
+                        "secret": true
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "What the token is for.\n"
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "description": "When the token expires, in RFC 3339 form such as `2027-06-30T00:00:00Z`. Defaults to 30 days after creation; at most one year ahead. Changing it creates a new token.\n"
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Permissions of the token, such as `zone:read` and `zone:write`. Changing them creates a new token.\n"
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "User the token belongs to.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/namespace:Namespace": {
+            "description": "A namespace holds DNS zones and the agents that serve them. Each tenant also has a Default namespace, which you can read with the \u003cspan pulumi-lang-nodejs=\"`valgrid.Namespace`\" pulumi-lang-dotnet=\"`valgrid.Namespace`\" pulumi-lang-go=\"`Namespace`\" pulumi-lang-python=\"`Namespace`\" pulumi-lang-yaml=\"`valgrid.Namespace`\" pulumi-lang-java=\"`valgrid.Namespace`\" pulumi-lang-hcl=\"`valgrid_namespace`\"\u003e`valgrid.Namespace`\u003c/span\u003e data source.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst production = new valgrid.Namespace(\"production\", {\n    description: \"Records served in the production data centers\",\n    name: \"production\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nproduction = valgrid.Namespace(\"production\",\n    description=\"Records served in the production data centers\",\n    name=\"production\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var production = new Valgrid.Namespace(\"production\", new()\n    {\n        Description = \"Records served in the production data centers\",\n        Name = \"production\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.NewNamespace(ctx, \"production\", \u0026valgrid.NamespaceArgs{\n\t\t\tDescription: pulumi.String(\"Records served in the production data centers\"),\n\t\t\tName:        pulumi.String(\"production\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Namespace;\nimport com.pulumi.valgrid.NamespaceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var production = new Namespace(\"production\", NamespaceArgs.builder()\n            .description(\"Records served in the production data centers\")\n            .name(\"production\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  production:\n    type: valgrid:Namespace\n    properties:\n      description: Records served in the production data centers\n      name: production\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import valgrid:index/namespace:Namespace production 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f01\n```\n\n",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free-form description.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Namespace name, unique in the tenant ignoring case.\n"
+                }
+            },
+            "required": [
+                "description",
+                "name"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free-form description.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Namespace name, unique in the tenant ignoring case.\n"
+                }
+            },
+            "requiredInputs": [
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Namespace resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free-form description.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Namespace name, unique in the tenant ignoring case.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/rrset:Rrset": {
+            "description": "All records of one name and type in a zone (a resource record set), such as the A records of \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e. Pulumi manages the whole set: records added outside Pulumi are removed on the next update.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\n// A records for www.corp.internal.\nconst www = new valgrid.Rrset(\"www\", {\n    zoneId: valgrid_zone.corp.id,\n    name: \"www\",\n    type: \"A\",\n    ttl: 300,\n    records: [\n        \"10.0.0.10\",\n        \"10.0.0.11\",\n    ],\n});\n// MX records at the zone apex (name defaults to \"@\").\nconst mail = new valgrid.Rrset(\"mail\", {\n    zoneId: valgrid_zone.corp.id,\n    type: \"MX\",\n    records: [\n        \"10 mail1\",\n        \"20 mail2.corp.internal.\",\n    ],\n});\nconst hosts = {\n    db1: \"10.0.1.21\",\n    db2: \"10.0.1.22\",\n};\nconst hostsRrset: valgrid.Rrset[] = [];\nfor (const range of Object.entries(hosts).sort().map(([k, v]) =\u003e ({key: k, value: v}))) {\n    hostsRrset.push(new valgrid.Rrset(`hostsRrset-${range.key}`, {\n        zoneId: valgrid_zone.corp.id,\n        name: range.key,\n        type: \"A\",\n        records: [range.value],\n    }));\n}\n```\n```python\nimport pulumi\nfrom typing import Any\nimport pulumi_valgrid as valgrid\n\n# A records for www.corp.internal.\nwww = valgrid.Rrset(\"www\",\n    zone_id=valgrid_zone[\"corp\"][\"id\"],\n    name=\"www\",\n    type=\"A\",\n    ttl=300,\n    records=[\n        \"10.0.0.10\",\n        \"10.0.0.11\",\n    ])\n# MX records at the zone apex (name defaults to \"@\").\nmail = valgrid.Rrset(\"mail\",\n    zone_id=valgrid_zone[\"corp\"][\"id\"],\n    type=\"MX\",\n    records=[\n        \"10 mail1\",\n        \"20 mail2.corp.internal.\",\n    ])\nhosts = {\n    \"db1\": \"10.0.1.21\",\n    \"db2\": \"10.0.1.22\",\n}\nhosts_rrset: list[valgrid.Rrset] = []\nfor hosts_rrset_range in [{\"key\": k, \"value\": v} for [k, v] in enumerate(hosts)]:\n    hosts_rrset.append(valgrid.Rrset(f\"hostsRrset-{hosts_rrset_range['key']}\",\n        zone_id=valgrid_zone[\"corp\"][\"id\"],\n        name=hosts_rrset_range[\"key\"],\n        type=\"A\",\n        records=[hosts_rrset_range[\"value\"]]))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // A records for www.corp.internal.\n    var www = new Valgrid.Rrset(\"www\", new()\n    {\n        ZoneId = valgrid_zone.Corp.Id,\n        Name = \"www\",\n        Type = \"A\",\n        Ttl = 300,\n        Records = new[]\n        {\n            \"10.0.0.10\",\n            \"10.0.0.11\",\n        },\n    });\n\n    // MX records at the zone apex (name defaults to \"@\").\n    var mail = new Valgrid.Rrset(\"mail\", new()\n    {\n        ZoneId = valgrid_zone.Corp.Id,\n        Type = \"MX\",\n        Records = new[]\n        {\n            \"10 mail1\",\n            \"20 mail2.corp.internal.\",\n        },\n    });\n\n    var hosts = new Dictionary\u003cstring, string\u003e\n    {\n        [\"db1\"] = \"10.0.1.21\",\n        [\"db2\"] = \"10.0.1.22\",\n    };\n\n    var hostsRrset = new List\u003cValgrid.Rrset\u003e();\n    foreach (var range in hosts.Select(pair =\u003e new { pair.Key, pair.Value }))\n    {\n        hostsRrset.Add(new Valgrid.Rrset($\"hostsRrset-{range.Key}\", new()\n        {\n            ZoneId = valgrid_zone.Corp.Id,\n            Name = range.Key,\n            Type = \"A\",\n            Records = new[]\n            {\n                range.Value,\n            },\n        }));\n    }\n});\n```\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// A records for www.corp.internal.\n\t\t_, err := valgrid.NewRrset(ctx, \"www\", \u0026valgrid.RrsetArgs{\n\t\t\tZoneId: pulumi.Any(valgrid_zone.Corp.Id),\n\t\t\tName:   pulumi.String(\"www\"),\n\t\t\tType:   pulumi.String(\"A\"),\n\t\t\tTtl:    pulumi.Int(300),\n\t\t\tRecords: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"10.0.0.10\"),\n\t\t\t\tpulumi.String(\"10.0.0.11\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// MX records at the zone apex (name defaults to \"@\").\n\t\t_, err = valgrid.NewRrset(ctx, \"mail\", \u0026valgrid.RrsetArgs{\n\t\t\tZoneId: pulumi.Any(valgrid_zone.Corp.Id),\n\t\t\tType:   pulumi.String(\"MX\"),\n\t\t\tRecords: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"10 mail1\"),\n\t\t\t\tpulumi.String(\"20 mail2.corp.internal.\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\thosts := map[string]string{\n\t\t\t\"db1\": \"10.0.1.21\",\n\t\t\t\"db2\": \"10.0.1.22\",\n\t\t}\n\t\tvar hostsRrset []*valgrid.Rrset\n\t\tfor key0, val0 := range hosts {\n\t\t\t__res, err := valgrid.NewRrset(ctx, fmt.Sprintf(\"hostsRrset-%v\", key0), \u0026valgrid.RrsetArgs{\n\t\t\t\tZoneId: pulumi.Any(valgrid_zone.Corp.Id),\n\t\t\t\tName:   pulumi.String(key0),\n\t\t\t\tType:   pulumi.String(\"A\"),\n\t\t\t\tRecords: pulumi.StringArray{\n\t\t\t\t\tpulumi.String(val0),\n\t\t\t\t},\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\thostsRrset = append(hostsRrset, __res)\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Rrset;\nimport com.pulumi.valgrid.RrsetArgs;\nimport com.pulumi.codegen.internal.KeyedValue;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // A records for www.corp.internal.\n        var www = new Rrset(\"www\", RrsetArgs.builder()\n            .zoneId(valgrid_zone.get(\"corp\").get(\"id\"))\n            .name(\"www\")\n            .type(\"A\")\n            .ttl(300)\n            .records(            \n                \"10.0.0.10\",\n                \"10.0.0.11\")\n            .build());\n\n        // MX records at the zone apex (name defaults to \"@\").\n        var mail = new Rrset(\"mail\", RrsetArgs.builder()\n            .zoneId(valgrid_zone.get(\"corp\").get(\"id\"))\n            .type(\"MX\")\n            .records(            \n                \"10 mail1\",\n                \"20 mail2.corp.internal.\")\n            .build());\n\n        final var hosts = Map.ofEntries(\n            Map.entry(\"db1\", \"10.0.1.21\"),\n            Map.entry(\"db2\", \"10.0.1.22\")\n        );\n\n        for (var range : KeyedValue.of(hosts)) {\n            new Rrset(\"hostsRrset-\" + range.key(), RrsetArgs.builder()\n                .zoneId(valgrid_zone.get(\"corp\").get(\"id\"))\n                .name(range.key())\n                .type(\"A\")\n                .records(range.value())\n                .build());\n        }\n\n    }\n}\n```\n```yaml\nresources:\n  # A records for www.corp.internal.\n  www:\n    type: valgrid:Rrset\n    properties:\n      zoneId: ${valgrid_zone.corp.id}\n      name: www\n      type: A\n      ttl: 300\n      records:\n        - 10.0.0.10\n        - 10.0.0.11\n  # MX records at the zone apex (name defaults to \"@\").\n  mail:\n    type: valgrid:Rrset\n    properties:\n      zoneId: ${valgrid_zone.corp.id}\n      type: MX\n      records:\n        - 10 mail1\n        - 20 mail2.corp.internal.\n  hostsRrset:\n    type: valgrid:Rrset\n    properties:\n      zoneId: ${valgrid_zone.corp.id}\n      name: ${range.key}\n      type: A\n      records:\n        - ${range.value}\n    options: {}\nvariables:\n  hosts:\n    db1: 10.0.1.21\n    db2: 10.0.1.22\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nBy zone ID, name and type (\"@\" is the zone apex):\n\n```sh\n$ pulumi import valgrid:index/rrset:Rrset www 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f04/www/A\n```\n\nOr by zone ID and RRSet ID:\n\n```sh\n$ pulumi import valgrid:index/rrset:Rrset www 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f04/0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f05\n```\n\n",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Name relative to the zone, such as \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.\n"
+                },
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.\n"
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "Time to live in seconds. Defaults to 300.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                },
+                "zoneId": {
+                    "type": "string",
+                    "description": "Zone of the records. Changing it creates a new RRSet.\n"
+                }
+            },
+            "required": [
+                "name",
+                "records",
+                "ttl",
+                "type",
+                "zoneId"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "Name relative to the zone, such as \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.\n"
+                },
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.\n"
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "Time to live in seconds. Defaults to 300.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                },
+                "zoneId": {
+                    "type": "string",
+                    "description": "Zone of the records. Changing it creates a new RRSet.\n"
+                }
+            },
+            "requiredInputs": [
+                "records",
+                "type",
+                "zoneId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Rrset resources.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name relative to the zone, such as \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.\n"
+                    },
+                    "records": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.\n"
+                    },
+                    "ttl": {
+                        "type": "integer",
+                        "description": "Time to live in seconds. Defaults to 300.\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                    },
+                    "zoneId": {
+                        "type": "string",
+                        "description": "Zone of the records. Changing it creates a new RRSet.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/team:Team": {
+            "description": "A team groups users. Each tenant also has a Default team, which you can read with the \u003cspan pulumi-lang-nodejs=\"`valgrid.Team`\" pulumi-lang-dotnet=\"`valgrid.Team`\" pulumi-lang-go=\"`Team`\" pulumi-lang-python=\"`Team`\" pulumi-lang-yaml=\"`valgrid.Team`\" pulumi-lang-java=\"`valgrid.Team`\" pulumi-lang-hcl=\"`valgrid_team`\"\u003e`valgrid.Team`\u003c/span\u003e data source. A team that still has users can't be deleted.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst network = new valgrid.Team(\"network\", {\n    email: \"network@example.com\",\n    name: \"Network\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nnetwork = valgrid.Team(\"network\",\n    email=\"network@example.com\",\n    name=\"Network\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var network = new Valgrid.Team(\"network\", new()\n    {\n        Email = \"network@example.com\",\n        Name = \"Network\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.NewTeam(ctx, \"network\", \u0026valgrid.TeamArgs{\n\t\t\tEmail: pulumi.String(\"network@example.com\"),\n\t\t\tName:  pulumi.String(\"Network\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Team;\nimport com.pulumi.valgrid.TeamArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var network = new Team(\"network\", TeamArgs.builder()\n            .email(\"network@example.com\")\n            .name(\"Network\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  network:\n    type: valgrid:Team\n    properties:\n      email: network@example.com\n      name: Network\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import valgrid:index/team:Team network 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f02\n```\n\n",
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Contact email address of the team.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Team name, unique in the tenant ignoring case.\n"
+                }
+            },
+            "required": [
+                "email",
+                "name"
+            ],
+            "inputProperties": {
+                "email": {
+                    "type": "string",
+                    "description": "Contact email address of the team.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Team name, unique in the tenant ignoring case.\n"
+                }
+            },
+            "requiredInputs": [
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Team resources.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "Contact email address of the team.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Team name, unique in the tenant ignoring case.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/user:User": {
+            "description": "A person who can sign in to Valgrid. Deleting a user also revokes their API tokens. The user that owns the provider's API token can't delete itself.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst ada = new valgrid.User(\"ada\", {\n    firstName: \"Ada\",\n    lastName: \"Lovelace\",\n    email: \"ada@example.com\",\n    teamId: valgrid_team.network.id,\n    role: \"owner\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nada = valgrid.User(\"ada\",\n    first_name=\"Ada\",\n    last_name=\"Lovelace\",\n    email=\"ada@example.com\",\n    team_id=valgrid_team[\"network\"][\"id\"],\n    role=\"owner\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ada = new Valgrid.User(\"ada\", new()\n    {\n        FirstName = \"Ada\",\n        LastName = \"Lovelace\",\n        Email = \"ada@example.com\",\n        TeamId = valgrid_team.Network.Id,\n        Role = \"owner\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.NewUser(ctx, \"ada\", \u0026valgrid.UserArgs{\n\t\t\tFirstName: pulumi.String(\"Ada\"),\n\t\t\tLastName:  pulumi.String(\"Lovelace\"),\n\t\t\tEmail:     pulumi.String(\"ada@example.com\"),\n\t\t\tTeamId:    pulumi.Any(valgrid_team.Network.Id),\n\t\t\tRole:      pulumi.String(\"owner\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.User;\nimport com.pulumi.valgrid.UserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var ada = new User(\"ada\", UserArgs.builder()\n            .firstName(\"Ada\")\n            .lastName(\"Lovelace\")\n            .email(\"ada@example.com\")\n            .teamId(valgrid_team.get(\"network\").get(\"id\"))\n            .role(\"owner\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  ada:\n    type: valgrid:User\n    properties:\n      firstName: Ada\n      lastName: Lovelace\n      email: ada@example.com\n      teamId: ${valgrid_team.network.id}\n      role: owner\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import valgrid:index/user:User ada 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f03\n```\n\n",
+            "properties": {
+                "avatarUrl": {
+                    "type": "string",
+                    "description": "http or https URL of the user's picture.\n"
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Email address the user signs in with, unique in the tenant ignoring case.\n"
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "First name.\n"
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "Last name.\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`owner`\" pulumi-lang-dotnet=\"`Owner`\" pulumi-lang-go=\"`owner`\" pulumi-lang-python=\"`owner`\" pulumi-lang-yaml=\"`owner`\" pulumi-lang-java=\"`owner`\" pulumi-lang-hcl=\"`owner`\"\u003e`owner`\u003c/span\u003e (can do everything), \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e (everything except managing users) or \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e (namespaces, zones and records, and their own API tokens). Defaults to \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "Team of the user. Defaults to the Default team.\n"
+                }
+            },
+            "required": [
+                "avatarUrl",
+                "email",
+                "firstName",
+                "lastName",
+                "role",
+                "teamId"
+            ],
+            "inputProperties": {
+                "avatarUrl": {
+                    "type": "string",
+                    "description": "http or https URL of the user's picture.\n"
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Email address the user signs in with, unique in the tenant ignoring case.\n"
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "First name.\n"
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "Last name.\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`owner`\" pulumi-lang-dotnet=\"`Owner`\" pulumi-lang-go=\"`owner`\" pulumi-lang-python=\"`owner`\" pulumi-lang-yaml=\"`owner`\" pulumi-lang-java=\"`owner`\" pulumi-lang-hcl=\"`owner`\"\u003e`owner`\u003c/span\u003e (can do everything), \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e (everything except managing users) or \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e (namespaces, zones and records, and their own API tokens). Defaults to \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "Team of the user. Defaults to the Default team.\n"
+                }
+            },
+            "requiredInputs": [
+                "email",
+                "firstName",
+                "lastName"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering User resources.\n",
+                "properties": {
+                    "avatarUrl": {
+                        "type": "string",
+                        "description": "http or https URL of the user's picture.\n"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address the user signs in with, unique in the tenant ignoring case.\n"
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "description": "First name.\n"
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "description": "Last name.\n"
+                    },
+                    "role": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`owner`\" pulumi-lang-dotnet=\"`Owner`\" pulumi-lang-go=\"`owner`\" pulumi-lang-python=\"`owner`\" pulumi-lang-yaml=\"`owner`\" pulumi-lang-java=\"`owner`\" pulumi-lang-hcl=\"`owner`\"\u003e`owner`\u003c/span\u003e (can do everything), \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e (everything except managing users) or \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e (namespaces, zones and records, and their own API tokens). Defaults to \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "Team of the user. Defaults to the Default team.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/zone:Zone": {
+            "description": "A DNS zone in a namespace, such as `corp.internal`. Deleting a zone deletes its records.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst corp = new valgrid.Zone(\"corp\", {\n    namespaceId: valgrid_namespace.production.id,\n    name: \"corp.internal\",\n    description: \"Office and server names\",\n    soa: {\n        hostmaster: \"dns-admin.corp.internal\",\n        ttl: 3600,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\ncorp = valgrid.Zone(\"corp\",\n    namespace_id=valgrid_namespace[\"production\"][\"id\"],\n    name=\"corp.internal\",\n    description=\"Office and server names\",\n    soa={\n        \"hostmaster\": \"dns-admin.corp.internal\",\n        \"ttl\": 3600,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var corp = new Valgrid.Zone(\"corp\", new()\n    {\n        NamespaceId = valgrid_namespace.Production.Id,\n        Name = \"corp.internal\",\n        Description = \"Office and server names\",\n        Soa = new Valgrid.Inputs.ZoneSoaArgs\n        {\n            Hostmaster = \"dns-admin.corp.internal\",\n            Ttl = 3600,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.NewZone(ctx, \"corp\", \u0026valgrid.ZoneArgs{\n\t\t\tNamespaceId: pulumi.Any(valgrid_namespace.Production.Id),\n\t\t\tName:        pulumi.String(\"corp.internal\"),\n\t\t\tDescription: pulumi.String(\"Office and server names\"),\n\t\t\tSoa: \u0026valgrid.ZoneSoaArgs{\n\t\t\t\tHostmaster: pulumi.String(\"dns-admin.corp.internal\"),\n\t\t\t\tTtl:        pulumi.Int(3600),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Zone;\nimport com.pulumi.valgrid.ZoneArgs;\nimport com.pulumi.valgrid.inputs.ZoneSoaArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var corp = new Zone(\"corp\", ZoneArgs.builder()\n            .namespaceId(valgrid_namespace.get(\"production\").get(\"id\"))\n            .name(\"corp.internal\")\n            .description(\"Office and server names\")\n            .soa(ZoneSoaArgs.builder()\n                .hostmaster(\"dns-admin.corp.internal\")\n                .ttl(3600)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  corp:\n    type: valgrid:Zone\n    properties:\n      namespaceId: ${valgrid_namespace.production.id}\n      name: corp.internal\n      description: Office and server names\n      # Optional; fields left out keep Valgrid's defaults.\n      soa:\n        hostmaster: dns-admin.corp.internal\n        ttl: 3600\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import valgrid:index/zone:Zone corp 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f04\n```\n\n",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free-form description.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Domain name of the zone, such as `corp.internal`, unique in the namespace. Letter case and a trailing dot are ignored. Changing it creates a new zone.\n"
+                },
+                "namespaceId": {
+                    "type": "string",
+                    "description": "Namespace of the zone. Changing it creates a new zone.\n"
+                },
+                "soa": {
+                    "$ref": "#/types/valgrid:index/ZoneSoa:ZoneSoa",
+                    "description": "SOA record settings. Fields you leave out keep Valgrid's defaults (`ns1.\u003czone\u003e`, `hostmaster.\u003czone\u003e`). The serial is managed by Valgrid.\n"
+                }
+            },
+            "required": [
+                "description",
+                "name",
+                "namespaceId",
+                "soa"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free-form description.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Domain name of the zone, such as `corp.internal`, unique in the namespace. Letter case and a trailing dot are ignored. Changing it creates a new zone.\n"
+                },
+                "namespaceId": {
+                    "type": "string",
+                    "description": "Namespace of the zone. Changing it creates a new zone.\n"
+                },
+                "soa": {
+                    "$ref": "#/types/valgrid:index/ZoneSoa:ZoneSoa",
+                    "description": "SOA record settings. Fields you leave out keep Valgrid's defaults (`ns1.\u003czone\u003e`, `hostmaster.\u003czone\u003e`). The serial is managed by Valgrid.\n"
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "namespaceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Zone resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free-form description.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Domain name of the zone, such as `corp.internal`, unique in the namespace. Letter case and a trailing dot are ignored. Changing it creates a new zone.\n"
+                    },
+                    "namespaceId": {
+                        "type": "string",
+                        "description": "Namespace of the zone. Changing it creates a new zone.\n"
+                    },
+                    "soa": {
+                        "$ref": "#/types/valgrid:index/ZoneSoa:ZoneSoa",
+                        "description": "SOA record settings. Fields you leave out keep Valgrid's defaults (`ns1.\u003czone\u003e`, `hostmaster.\u003czone\u003e`). The serial is managed by Valgrid.\n"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "functions": {
+        "pulumi:providers:valgrid/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:valgrid/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        },
+        "valgrid:index/getNamespace:getNamespace": {
+            "description": "Looks up a namespace by name or ID, such as the Default namespace every tenant has.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst _default = valgrid.getNamespace({\n    name: \"Default\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\ndefault = valgrid.get_namespace(name=\"Default\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var @default = Valgrid.GetNamespace.Invoke(new()\n    {\n        Name = \"Default\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.GetNamespace(ctx, \u0026valgrid.LookupNamespaceArgs{\n\t\t\tName: pulumi.StringRef(\"Default\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ValgridFunctions;\nimport com.pulumi.valgrid.inputs.GetNamespaceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var default = ValgridFunctions.getNamespace(GetNamespaceArgs.builder()\n            .name(\"Default\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  default:\n    fn::invoke:\n      function: valgrid:getNamespace\n      arguments:\n        name: Default\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getNamespace.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Namespace ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Namespace name, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getNamespace.\n",
+                "properties": {
+                    "configVersion": {
+                        "type": "integer",
+                        "description": "Current configuration version; it grows with every DNS change in the namespace.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Description.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Namespace ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Namespace name, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "configVersion",
+                    "description",
+                    "id",
+                    "name"
+                ]
+            }
+        },
+        "valgrid:index/getRrset:getRrset": {
+            "description": "Reads the records of one name and type in a zone.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst www = valgrid.getRrset({\n    zoneId: data.valgrid_zone.corp.id,\n    name: \"www\",\n    type: \"A\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nwww = valgrid.get_rrset(zone_id=data[\"valgrid_zone\"][\"corp\"][\"id\"],\n    name=\"www\",\n    type=\"A\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var www = Valgrid.GetRrset.Invoke(new()\n    {\n        ZoneId = data.Valgrid_zone.Corp.Id,\n        Name = \"www\",\n        Type = \"A\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.GetRrset(ctx, \u0026valgrid.LookupRrsetArgs{\n\t\t\tZoneId: data.Valgrid_zone.Corp.Id,\n\t\t\tName:   \"www\",\n\t\t\tType:   \"A\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ValgridFunctions;\nimport com.pulumi.valgrid.inputs.GetRrsetArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var www = ValgridFunctions.getRrset(GetRrsetArgs.builder()\n            .zoneId(data.get(\"valgrid_zone\").get(\"corp\").get(\"id\"))\n            .name(\"www\")\n            .type(\"A\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  www:\n    fn::invoke:\n      function: valgrid:getRrset\n      arguments:\n        zoneId: ${data.valgrid_zone.corp.id}\n        name: www\n        type: A\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getRrset.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name relative to the zone, such as \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e; `@` is the apex.\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Record type, such as `A`.\n"
+                    },
+                    "zoneId": {
+                        "type": "string",
+                        "description": "Zone of the records.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "type",
+                    "zoneId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getRrset.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "RRSet ID.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name relative to the zone, such as \u003cspan pulumi-lang-nodejs=\"`www`\" pulumi-lang-dotnet=\"`Www`\" pulumi-lang-go=\"`www`\" pulumi-lang-python=\"`www`\" pulumi-lang-yaml=\"`www`\" pulumi-lang-java=\"`www`\" pulumi-lang-hcl=\"`www`\"\u003e`www`\u003c/span\u003e; `@` is the apex.\n"
+                    },
+                    "records": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Enabled records, in Valgrid's canonical form.\n"
+                    },
+                    "ttl": {
+                        "type": "integer",
+                        "description": "Time to live in seconds.\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Record type, such as `A`.\n"
+                    },
+                    "zoneId": {
+                        "type": "string",
+                        "description": "Zone of the records.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "records",
+                    "ttl",
+                    "type",
+                    "zoneId"
+                ]
+            }
+        },
+        "valgrid:index/getTeam:getTeam": {
+            "description": "Looks up a team by name or ID, such as the Default team every tenant has.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst _default = valgrid.getTeam({\n    name: \"Default\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\ndefault = valgrid.get_team(name=\"Default\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var @default = Valgrid.GetTeam.Invoke(new()\n    {\n        Name = \"Default\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.GetTeam(ctx, \u0026valgrid.LookupTeamArgs{\n\t\t\tName: pulumi.StringRef(\"Default\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ValgridFunctions;\nimport com.pulumi.valgrid.inputs.GetTeamArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var default = ValgridFunctions.getTeam(GetTeamArgs.builder()\n            .name(\"Default\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  default:\n    fn::invoke:\n      function: valgrid:getTeam\n      arguments:\n        name: Default\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getTeam.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Team ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Team name, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getTeam.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "Contact email address; empty when not set.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Team ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Team name, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "email",
+                    "id",
+                    "name"
+                ]
+            }
+        },
+        "valgrid:index/getUser:getUser": {
+            "description": "Looks up a user by email address or ID.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst ada = valgrid.getUser({\n    email: \"ada@example.com\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nada = valgrid.get_user(email=\"ada@example.com\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ada = Valgrid.GetUser.Invoke(new()\n    {\n        Email = \"ada@example.com\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.GetUser(ctx, \u0026valgrid.LookupUserArgs{\n\t\t\tEmail: pulumi.StringRef(\"ada@example.com\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ValgridFunctions;\nimport com.pulumi.valgrid.inputs.GetUserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var ada = ValgridFunctions.getUser(GetUserArgs.builder()\n            .email(\"ada@example.com\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  ada:\n    fn::invoke:\n      function: valgrid:getUser\n      arguments:\n        email: ada@example.com\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getUser.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "Email address, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "User ID. Set either this or the name.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getUser.\n",
+                "properties": {
+                    "avatarUrl": {
+                        "type": "string",
+                        "description": "URL of the user's picture; empty when not set.\n"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address, matched ignoring case. Set either this or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "description": "First name.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "User ID. Set either this or the name.\n"
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "description": "Last name.\n"
+                    },
+                    "role": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`owner`\" pulumi-lang-dotnet=\"`Owner`\" pulumi-lang-go=\"`owner`\" pulumi-lang-python=\"`owner`\" pulumi-lang-yaml=\"`owner`\" pulumi-lang-java=\"`owner`\" pulumi-lang-hcl=\"`owner`\"\u003e`owner`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`operator`\" pulumi-lang-dotnet=\"`Operator`\" pulumi-lang-go=\"`operator`\" pulumi-lang-python=\"`operator`\" pulumi-lang-yaml=\"`operator`\" pulumi-lang-java=\"`operator`\" pulumi-lang-hcl=\"`operator`\"\u003e`operator`\u003c/span\u003e.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "Team of the user.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "avatarUrl",
+                    "email",
+                    "firstName",
+                    "id",
+                    "lastName",
+                    "role",
+                    "teamId"
+                ]
+            }
+        },
+        "valgrid:index/getZone:getZone": {
+            "description": "Looks up a zone by ID, or by name in a namespace.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst corp = valgrid.getZone({\n    namespaceId: data.valgrid_namespace[\"default\"].id,\n    name: \"corp.internal\",\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\ncorp = valgrid.get_zone(namespace_id=data[\"valgrid_namespace\"][\"default\"][\"id\"],\n    name=\"corp.internal\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var corp = Valgrid.GetZone.Invoke(new()\n    {\n        NamespaceId = data.Valgrid_namespace.Default.Id,\n        Name = \"corp.internal\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := valgrid.GetZone(ctx, \u0026valgrid.LookupZoneArgs{\n\t\t\tNamespaceId: pulumi.StringRef(data.Valgrid_namespace.Default.Id),\n\t\t\tName:        pulumi.StringRef(\"corp.internal\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ValgridFunctions;\nimport com.pulumi.valgrid.inputs.GetZoneArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var corp = ValgridFunctions.getZone(GetZoneArgs.builder()\n            .namespaceId(data.get(\"valgrid_namespace\").get(\"default\").get(\"id\"))\n            .name(\"corp.internal\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  corp:\n    fn::invoke:\n      function: valgrid:getZone\n      arguments:\n        namespaceId: ${data.valgrid_namespace.default.id}\n        name: corp.internal\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getZone.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Zone ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Zone name, such as `corp.internal`. Set either this (with \u003cspan pulumi-lang-nodejs=\"`namespaceId`\" pulumi-lang-dotnet=\"`NamespaceId`\" pulumi-lang-go=\"`namespaceId`\" pulumi-lang-python=\"`namespace_id`\" pulumi-lang-yaml=\"`namespaceId`\" pulumi-lang-java=\"`namespaceId`\" pulumi-lang-hcl=\"`namespace_id`\"\u003e`namespaceId`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    },
+                    "namespaceId": {
+                        "type": "string",
+                        "description": "Namespace to look in when looking up by name.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getZone.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Description.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Zone ID. Set either this or the name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Zone name, such as `corp.internal`. Set either this (with \u003cspan pulumi-lang-nodejs=\"`namespaceId`\" pulumi-lang-dotnet=\"`NamespaceId`\" pulumi-lang-go=\"`namespaceId`\" pulumi-lang-python=\"`namespace_id`\" pulumi-lang-yaml=\"`namespaceId`\" pulumi-lang-java=\"`namespaceId`\" pulumi-lang-hcl=\"`namespace_id`\"\u003e`namespaceId`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    },
+                    "namespaceId": {
+                        "type": "string",
+                        "description": "Namespace to look in when looking up by name.\n"
+                    },
+                    "soa": {
+                        "$ref": "#/types/valgrid:index/getZoneSoa:getZoneSoa",
+                        "description": "SOA record settings.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "description",
+                    "id",
+                    "name",
+                    "namespaceId",
+                    "soa"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "name": "@valgridhq/pulumi-valgrid",
+    "version": "0.1.0",
+    "description": "A Pulumi package for managing Valgrid internal DNS: namespaces, zones, records, agents, teams, users and API tokens.",
+    "keywords": [
+        "valgrid",
+        "dns",
+        "internal dns",
+        "category/network"
+    ],
+    "homepage": "https://valgrid.io",
+    "repository": "https://github.com/valgridhq/pulumi-valgrid",
+    "license": "Apache-2.0",
+    "scripts": {
+        "build": "tsc"
+    },
+    "dependencies": {
+        "@pulumi/pulumi": "^3.269.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "typescript": "^4.7.0"
+    },
+    "pulumi": {
+        "resource": true,
+        "name": "valgrid",
+        "version": "0.1.0",
+        "server": "github://api.github.com/valgridhq/pulumi-valgrid"
+    }
+}

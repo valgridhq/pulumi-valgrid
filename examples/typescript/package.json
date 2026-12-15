@@ -1,0 +1,12 @@
+{
+    "name": "valgrid-typescript",
+    "main": "index.ts",
+    "devDependencies": {
+        "@types/node": "^22",
+        "typescript": "^5"
+    },
+    "dependencies": {
+        "@pulumi/pulumi": "^3",
+        "@valgridhq/pulumi-valgrid": "latest"
+    }
+}

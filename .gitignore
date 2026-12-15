@@ -1,0 +1,16 @@
+/bin/
+/dist/
+/.pulumi/
+**/node_modules/
+**/package-lock.json
+sdk/nodejs/bin/
+sdk/python/bin/
+sdk/python/build/
+sdk/python/.venv/
+sdk/python/*.egg-info/
+sdk/dotnet/bin/
+sdk/dotnet/obj/
+examples/**/bin/
+examples/python/venv/
+examples/go/go
+Pulumi.*.yaml

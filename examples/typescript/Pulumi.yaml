@@ -1,0 +1,3 @@
+name: valgrid-typescript
+runtime: nodejs
+description: Internal DNS for corp.internal with Valgrid, in TypeScript.

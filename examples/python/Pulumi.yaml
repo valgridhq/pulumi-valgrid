@@ -1,0 +1,7 @@
+name: valgrid-python
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+description: Internal DNS for corp.internal with Valgrid, in Python.

@@ -1,0 +1,21 @@
+[project]
+  name = "pulumi_valgrid"
+  description = "A Pulumi package for managing Valgrid internal DNS: namespaces, zones, records, agents, teams, users and API tokens."
+  dependencies = ["packaging>=24.0", "pulumi>=3.269.0,<4.0.0", "semver>=2.8.1", "typing-extensions>=4.11,<5; python_version < \"3.11\""]
+  keywords = ["valgrid", "dns", "internal dns", "category/network"]
+  license = "Apache-2.0"
+  readme = "README.md"
+  requires-python = ">=3.9"
+  version = "0.1.0"
+  [project.urls]
+    Homepage = "https://valgrid.io"
+    Repository = "https://github.com/valgridhq/pulumi-valgrid"
+
+[build-system]
+  requires = ["setuptools>=77.0"]
+  build-backend = "setuptools.build_meta"
+
+[tool]
+  [tool.setuptools]
+    [tool.setuptools.package-data]
+      pulumi_valgrid = ["py.typed", "pulumi-plugin.json"]

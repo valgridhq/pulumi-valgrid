@@ -1,0 +1,3 @@
+name: valgrid-go
+runtime: go
+description: Internal DNS for corp.internal with Valgrid, in Go.

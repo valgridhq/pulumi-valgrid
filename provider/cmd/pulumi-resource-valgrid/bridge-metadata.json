@@ -1,0 +1,71 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "valgrid_agent": {
+                "current": "valgrid:index/agent:Agent"
+            },
+            "valgrid_api_token": {
+                "current": "valgrid:index/apiToken:ApiToken",
+                "fields": {
+                    "permissions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "valgrid_namespace": {
+                "current": "valgrid:index/namespace:Namespace"
+            },
+            "valgrid_rrset": {
+                "current": "valgrid:index/rrset:Rrset",
+                "fields": {
+                    "records": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "valgrid_team": {
+                "current": "valgrid:index/team:Team"
+            },
+            "valgrid_user": {
+                "current": "valgrid:index/user:User"
+            },
+            "valgrid_zone": {
+                "current": "valgrid:index/zone:Zone"
+            }
+        },
+        "datasources": {
+            "valgrid_namespace": {
+                "current": "valgrid:index/getNamespace:getNamespace"
+            },
+            "valgrid_rrset": {
+                "current": "valgrid:index/getRrset:getRrset",
+                "fields": {
+                    "records": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "valgrid_team": {
+                "current": "valgrid:index/getTeam:getTeam"
+            },
+            "valgrid_user": {
+                "current": "valgrid:index/getUser:getUser"
+            },
+            "valgrid_zone": {
+                "current": "valgrid:index/getZone:getZone"
+            }
+        }
+    },
+    "auto-settings": {},
+    "default-resource-schema-fixups": {
+        "resources": {
+            "valgrid_agent": {},
+            "valgrid_api_token": {},
+            "valgrid_namespace": {},
+            "valgrid_rrset": {},
+            "valgrid_team": {},
+            "valgrid_user": {},
+            "valgrid_zone": {}
+        }
+    }
+}

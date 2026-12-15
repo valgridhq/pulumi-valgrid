@@ -1,0 +1,25 @@
+name: valgrid-yaml
+runtime: yaml
+description: Internal DNS for corp.internal with Valgrid, in Pulumi YAML.
+resources:
+  production:
+    type: valgrid:Namespace
+    properties:
+      name: production-yaml-${pulumi.stack}
+      description: Production DNS
+  corp:
+    type: valgrid:Zone
+    properties:
+      namespaceId: ${production.id}
+      name: corp.internal
+  www:
+    type: valgrid:Rrset
+    properties:
+      zoneId: ${corp.id}
+      name: www
+      type: A
+      records:
+        - 10.0.0.10
+        - 10.0.0.11
+outputs:
+  zoneId: ${corp.id}

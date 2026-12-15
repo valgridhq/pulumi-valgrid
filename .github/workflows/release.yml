@@ -1,0 +1,105 @@
+# Publishes a release when a v* tag is pushed: the provider plugin on a GitHub
+# release (the Pulumi CLI and the Pulumi Registry read it from there) and the
+# SDKs on npm, PyPI and NuGet. The Go SDK is the sdk/vX.Y.Z tag, pushed with
+# the version tag.
+#
+# This workflow runs in the public repository; the private monorepo pushes the
+# provider, its SDKs (already generated at the release version) and the tags
+# here (pulumi-provider-release.yml there).
+#
+# Setup, once:
+# - npm: secret NPM_TOKEN, a granular access token that can publish
+#   @valgridhq/pulumi-valgrid.
+# - PyPI: a trusted publisher for project pulumi-valgrid: this repository,
+#   workflow release.yml, environment pypi.
+# - NuGet: a trusted publishing policy for this repository and release.yml, and
+#   the secret NUGET_USER (the nuget.org profile name that owns the policy).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  provider:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: provider/go.sum
+      - name: Build the plugin for every platform
+        run: make dist PROVIDER_VERSION="${GITHUB_REF_NAME#v}"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --verify-tag $prerelease \
+            --notes "Install: https://github.com/valgridhq/pulumi-valgrid#install"
+
+  npm:
+    needs: provider
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Build
+        run: make build_nodejs
+      - name: Publish
+        working-directory: sdk/nodejs/bin
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          tag=latest
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then tag=dev; fi
+          npm publish --access public --tag "$tag"
+
+  pypi:
+    needs: provider
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: make build_python
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/bin
+
+  nuget:
+    needs: provider
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Build
+        run: make build_dotnet
+      - name: Sign in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Publish
+        run: dotnet nuget push "sdk/dotnet/bin/Release/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
