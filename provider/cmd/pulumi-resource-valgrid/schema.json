@@ -264,6 +264,122 @@
                 "type": "object"
             }
         },
+        "valgrid:index/alertChannel:AlertChannel": {
+            "description": "Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address or a Slack channel, besides the owners and admins who get them by email. Slack channels need the Pro plan or higher. Changing the kind, address or webhook creates a new channel.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\n// Agent alerts for production go to the on-call address.\nconst oncall = new valgrid.AlertChannel(\"oncall\", {\n    kind: \"email\",\n    name: \"On-call\",\n    email: \"oncall@example.com\",\n    namespaceIds: [valgrid_namespace.production.id],\n});\nconst config = new pulumi.Config();\nconst slackWebhookUrl = config.require(\"slackWebhookUrl\");\nconst ops = new valgrid.AlertChannel(\"ops\", {\n    kind: \"slack\",\n    name: \"#dns-ops\",\n    slackWebhookUrl: slackWebhookUrl,\n});\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\n# Agent alerts for production go to the on-call address.\noncall = valgrid.AlertChannel(\"oncall\",\n    kind=\"email\",\n    name=\"On-call\",\n    email=\"oncall@example.com\",\n    namespace_ids=[valgrid_namespace[\"production\"][\"id\"]])\nconfig = pulumi.Config()\nslack_webhook_url = config.require(\"slackWebhookUrl\")\nops = valgrid.AlertChannel(\"ops\",\n    kind=\"slack\",\n    name=\"#dns-ops\",\n    slack_webhook_url=slack_webhook_url)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Agent alerts for production go to the on-call address.\n    var oncall = new Valgrid.AlertChannel(\"oncall\", new()\n    {\n        Kind = \"email\",\n        Name = \"On-call\",\n        Email = \"oncall@example.com\",\n        NamespaceIds = new[]\n        {\n            valgrid_namespace.Production.Id,\n        },\n    });\n\n    var config = new Config();\n    var slackWebhookUrl = config.Require(\"slackWebhookUrl\");\n    var ops = new Valgrid.AlertChannel(\"ops\", new()\n    {\n        Kind = \"slack\",\n        Name = \"#dns-ops\",\n        SlackWebhookUrl = slackWebhookUrl,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Agent alerts for production go to the on-call address.\n\t\t_, err := valgrid.NewAlertChannel(ctx, \"oncall\", \u0026valgrid.AlertChannelArgs{\n\t\t\tKind:  pulumi.String(\"email\"),\n\t\t\tName:  pulumi.String(\"On-call\"),\n\t\t\tEmail: pulumi.String(\"oncall@example.com\"),\n\t\t\tNamespaceIds: pulumi.StringArray{\n\t\t\t\tvalgrid_namespace.Production.Id,\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tcfg := config.New(ctx, \"\")\n\t\tslackWebhookUrl := cfg.Require(\"slackWebhookUrl\")\n\t\t_, err = valgrid.NewAlertChannel(ctx, \"ops\", \u0026valgrid.AlertChannelArgs{\n\t\t\tKind:            pulumi.String(\"slack\"),\n\t\t\tName:            pulumi.String(\"#dns-ops\"),\n\t\t\tSlackWebhookUrl: pulumi.String(slackWebhookUrl),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.AlertChannel;\nimport com.pulumi.valgrid.AlertChannelArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        // Agent alerts for production go to the on-call address.\n        var oncall = new AlertChannel(\"oncall\", AlertChannelArgs.builder()\n            .kind(\"email\")\n            .name(\"On-call\")\n            .email(\"oncall@example.com\")\n            .namespaceIds(valgrid_namespace.get(\"production\").get(\"id\"))\n            .build());\n\n        final var slackWebhookUrl = config.require(\"slackWebhookUrl\");\n        var ops = new AlertChannel(\"ops\", AlertChannelArgs.builder()\n            .kind(\"slack\")\n            .name(\"#dns-ops\")\n            .slackWebhookUrl(slackWebhookUrl)\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  # Every alert goes to Slack (Pro plan and up).\n  slackWebhookUrl:\n    type: string\nresources:\n  # Agent alerts for production go to the on-call address.\n  oncall:\n    type: valgrid:AlertChannel\n    properties:\n      kind: email\n      name: On-call\n      email: oncall@example.com\n      namespaceIds:\n        - ${valgrid_namespace.production.id}\n  ops:\n    type: valgrid:AlertChannel\n    properties:\n      kind: slack\n      name: '#dns-ops'\n      slackWebhookUrl: ${slackWebhookUrl}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nThe Slack webhook URL is never returned: after importing a Slack channel,\nthe URL in your configuration is stored as is.\n\n```sh\n$ pulumi import valgrid:index/alertChannel:AlertChannel ops 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07\n```\n\n",
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Address of an \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e channel.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the channel gets alerts. Defaults to true.\n"
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Channel name, such as `On-call`.\n"
+                },
+                "namespaceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.\n"
+                },
+                "slackWebhookHint": {
+                    "type": "string",
+                    "description": "The last characters of the Slack webhook URL.\n"
+                },
+                "slackWebhookUrl": {
+                    "type": "string",
+                    "description": "Slack incoming webhook URL of a \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.\n",
+                    "secret": true
+                }
+            },
+            "required": [
+                "enabled",
+                "kind",
+                "name",
+                "namespaceIds",
+                "slackWebhookHint"
+            ],
+            "inputProperties": {
+                "email": {
+                    "type": "string",
+                    "description": "Address of an \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e channel.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the channel gets alerts. Defaults to true.\n"
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Channel name, such as `On-call`.\n"
+                },
+                "namespaceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.\n"
+                },
+                "slackWebhookUrl": {
+                    "type": "string",
+                    "description": "Slack incoming webhook URL of a \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.\n",
+                    "secret": true
+                }
+            },
+            "requiredInputs": [
+                "kind",
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AlertChannel resources.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "Address of an \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e channel.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the channel gets alerts. Defaults to true.\n"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Channel name, such as `On-call`.\n"
+                    },
+                    "namespaceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.\n"
+                    },
+                    "slackWebhookHint": {
+                        "type": "string",
+                        "description": "The last characters of the Slack webhook URL.\n"
+                    },
+                    "slackWebhookUrl": {
+                        "type": "string",
+                        "description": "Slack incoming webhook URL of a \u003cspan pulumi-lang-nodejs=\"`slack`\" pulumi-lang-dotnet=\"`Slack`\" pulumi-lang-go=\"`slack`\" pulumi-lang-python=\"`slack`\" pulumi-lang-yaml=\"`slack`\" pulumi-lang-java=\"`slack`\" pulumi-lang-hcl=\"`slack`\"\u003e`slack`\u003c/span\u003e channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.\n",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
         "valgrid:index/apiToken:ApiToken": {
             "description": "An API token for automation, such as a CI job. The token belongs to the user of the provider's own API token, and its permissions must be a subset of that token's. A token that has expired or was revoked is created again on the next apply.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\nconst ci = new valgrid.ApiToken(\"ci\", {\n    description: \"Deploy pipeline\",\n    permissions: [\n        \"zone:read\",\n        \"zone:write\",\n    ],\n    expiresAt: \"2027-06-30T00:00:00Z\",\n});\nexport const ciToken = ci.credential;\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\nci = valgrid.ApiToken(\"ci\",\n    description=\"Deploy pipeline\",\n    permissions=[\n        \"zone:read\",\n        \"zone:write\",\n    ],\n    expires_at=\"2027-06-30T00:00:00Z\")\npulumi.export(\"ciToken\", ci.credential)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ci = new Valgrid.ApiToken(\"ci\", new()\n    {\n        Description = \"Deploy pipeline\",\n        Permissions = new[]\n        {\n            \"zone:read\",\n            \"zone:write\",\n        },\n        ExpiresAt = \"2027-06-30T00:00:00Z\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"ciToken\"] = ci.Credential,\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tci, err := valgrid.NewApiToken(ctx, \"ci\", \u0026valgrid.ApiTokenArgs{\n\t\t\tDescription: pulumi.String(\"Deploy pipeline\"),\n\t\t\tPermissions: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"zone:read\"),\n\t\t\t\tpulumi.String(\"zone:write\"),\n\t\t\t},\n\t\t\tExpiresAt: pulumi.String(\"2027-06-30T00:00:00Z\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"ciToken\", ci.Credential)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.ApiToken;\nimport com.pulumi.valgrid.ApiTokenArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var ci = new ApiToken(\"ci\", ApiTokenArgs.builder()\n            .description(\"Deploy pipeline\")\n            .permissions(            \n                \"zone:read\",\n                \"zone:write\")\n            .expiresAt(\"2027-06-30T00:00:00Z\")\n            .build());\n\n        ctx.export(\"ciToken\", ci.credential());\n    }\n}\n```\n```yaml\nresources:\n  ci:\n    type: valgrid:ApiToken\n    properties:\n      description: Deploy pipeline\n      permissions:\n        - zone:read\n        - zone:write\n      expiresAt: 2027-06-30T00:00:00Z\noutputs:\n  ciToken: ${ci.credential}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImported tokens have an empty credential.\n\n```sh\n$ pulumi import valgrid:index/apiToken:ApiToken ci 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07\n```\n\n",
             "properties": {
@@ -414,7 +530,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                    "description": "Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.\n"
                 },
                 "zoneId": {
                     "type": "string",
@@ -446,7 +562,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                    "description": "Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.\n"
                 },
                 "zoneId": {
                     "type": "string",
@@ -478,7 +594,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "description": "Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.\n"
+                        "description": "Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.\n"
                     },
                     "zoneId": {
                         "type": "string",
@@ -625,6 +741,128 @@
                     "teamId": {
                         "type": "string",
                         "description": "Team of the user. Defaults to the Default team.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "valgrid:index/webhook:Webhook": {
+            "description": "An HTTPS endpoint that gets the organization's events (zone, record, agent health and other changes) as signed webhooks. Needs the Pro plan or higher. The signing secret is in \u003cspan pulumi-lang-nodejs=\"`secret`\" pulumi-lang-dotnet=\"`Secret`\" pulumi-lang-go=\"`secret`\" pulumi-lang-python=\"`secret`\" pulumi-lang-yaml=\"`secret`\" pulumi-lang-java=\"`secret`\" pulumi-lang-hcl=\"`secret`\"\u003e`secret`\u003c/span\u003e after creation.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as valgrid from \"@valgridhq/pulumi-valgrid\";\n\n// Agent health changes go to an incident bot (Pro plan and up).\nconst incidents = new valgrid.Webhook(\"incidents\", {\n    url: \"https://hooks.example.com/valgrid\",\n    description: \"Incident bot\",\n    eventTypes: [\"agent.health_changed\"],\n});\n// Every zone and record change in production goes to CI.\nconst ci = new valgrid.Webhook(\"ci\", {\n    url: \"https://ci.example.com/hooks/dns\",\n    eventTypes: [\n        \"zone.*\",\n        \"rrset.*\",\n        \"config.published\",\n    ],\n    namespaceIds: [valgrid_namespace.production.id],\n});\nexport const incidentsWebhookSecret = incidents.secret;\n```\n```python\nimport pulumi\nimport pulumi_valgrid as valgrid\n\n# Agent health changes go to an incident bot (Pro plan and up).\nincidents = valgrid.Webhook(\"incidents\",\n    url=\"https://hooks.example.com/valgrid\",\n    description=\"Incident bot\",\n    event_types=[\"agent.health_changed\"])\n# Every zone and record change in production goes to CI.\nci = valgrid.Webhook(\"ci\",\n    url=\"https://ci.example.com/hooks/dns\",\n    event_types=[\n        \"zone.*\",\n        \"rrset.*\",\n        \"config.published\",\n    ],\n    namespace_ids=[valgrid_namespace[\"production\"][\"id\"]])\npulumi.export(\"incidentsWebhookSecret\", incidents.secret)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Valgrid = Valgridhq.Valgrid;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Agent health changes go to an incident bot (Pro plan and up).\n    var incidents = new Valgrid.Webhook(\"incidents\", new()\n    {\n        Url = \"https://hooks.example.com/valgrid\",\n        Description = \"Incident bot\",\n        EventTypes = new[]\n        {\n            \"agent.health_changed\",\n        },\n    });\n\n    // Every zone and record change in production goes to CI.\n    var ci = new Valgrid.Webhook(\"ci\", new()\n    {\n        Url = \"https://ci.example.com/hooks/dns\",\n        EventTypes = new[]\n        {\n            \"zone.*\",\n            \"rrset.*\",\n            \"config.published\",\n        },\n        NamespaceIds = new[]\n        {\n            valgrid_namespace.Production.Id,\n        },\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"incidentsWebhookSecret\"] = incidents.Secret,\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Agent health changes go to an incident bot (Pro plan and up).\n\t\tincidents, err := valgrid.NewWebhook(ctx, \"incidents\", \u0026valgrid.WebhookArgs{\n\t\t\tUrl:         pulumi.String(\"https://hooks.example.com/valgrid\"),\n\t\t\tDescription: pulumi.String(\"Incident bot\"),\n\t\t\tEventTypes: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"agent.health_changed\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Every zone and record change in production goes to CI.\n\t\t_, err = valgrid.NewWebhook(ctx, \"ci\", \u0026valgrid.WebhookArgs{\n\t\t\tUrl: pulumi.String(\"https://ci.example.com/hooks/dns\"),\n\t\t\tEventTypes: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"zone.*\"),\n\t\t\t\tpulumi.String(\"rrset.*\"),\n\t\t\t\tpulumi.String(\"config.published\"),\n\t\t\t},\n\t\t\tNamespaceIds: pulumi.StringArray{\n\t\t\t\tvalgrid_namespace.Production.Id,\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"incidentsWebhookSecret\", incidents.Secret)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.valgrid.Webhook;\nimport com.pulumi.valgrid.WebhookArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Agent health changes go to an incident bot (Pro plan and up).\n        var incidents = new Webhook(\"incidents\", WebhookArgs.builder()\n            .url(\"https://hooks.example.com/valgrid\")\n            .description(\"Incident bot\")\n            .eventTypes(\"agent.health_changed\")\n            .build());\n\n        // Every zone and record change in production goes to CI.\n        var ci = new Webhook(\"ci\", WebhookArgs.builder()\n            .url(\"https://ci.example.com/hooks/dns\")\n            .eventTypes(            \n                \"zone.*\",\n                \"rrset.*\",\n                \"config.published\")\n            .namespaceIds(valgrid_namespace.get(\"production\").get(\"id\"))\n            .build());\n\n        ctx.export(\"incidentsWebhookSecret\", incidents.secret());\n    }\n}\n```\n```yaml\nresources:\n  # Agent health changes go to an incident bot (Pro plan and up).\n  incidents:\n    type: valgrid:Webhook\n    properties:\n      url: https://hooks.example.com/valgrid\n      description: Incident bot\n      eventTypes:\n        - agent.health_changed\n  # Every zone and record change in production goes to CI.\n  ci:\n    type: valgrid:Webhook\n    properties:\n      url: https://ci.example.com/hooks/dns\n      eventTypes:\n        - zone.*\n        - rrset.*\n        - config.published\n      namespaceIds:\n        - ${valgrid_namespace.production.id}\noutputs:\n  # The receiver verifies events with this secret.\n  incidentsWebhookSecret: ${incidents.secret}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nThe signing secret is never returned: after an import, secret is empty.\n\n```sh\n$ pulumi import valgrid:index/webhook:Webhook incidents 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07\n```\n\n",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the endpoint is for.\n"
+                },
+                "disabledReason": {
+                    "type": "string",
+                    "description": "Why Valgrid turned the endpoint off, if it did.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the endpoint gets events. Defaults to true. Valgrid turns off an endpoint whose deliveries fail for 3 days; the next apply turns it on again.\n"
+                },
+                "eventTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Event types to send, such as `agent.health_changed`, `\u003cresource\u003e.*` for every event of a resource, or `*` for all.\n"
+                },
+                "namespaceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Only send events of these namespaces, which leaves out events that belong to none, such as users and API tokens. Empty (the default) means every event.\n"
+                },
+                "secret": {
+                    "type": "string",
+                    "description": "The signing secret (`whsec_...`), set when the endpoint is created. It is never returned again, so it is empty after an import.\n",
+                    "secret": true
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The endpoint's `https://` URL. Its host must resolve to public addresses.\n"
+                }
+            },
+            "required": [
+                "description",
+                "disabledReason",
+                "enabled",
+                "eventTypes",
+                "namespaceIds",
+                "secret",
+                "url"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the endpoint is for.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the endpoint gets events. Defaults to true. Valgrid turns off an endpoint whose deliveries fail for 3 days; the next apply turns it on again.\n"
+                },
+                "eventTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Event types to send, such as `agent.health_changed`, `\u003cresource\u003e.*` for every event of a resource, or `*` for all.\n"
+                },
+                "namespaceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Only send events of these namespaces, which leaves out events that belong to none, such as users and API tokens. Empty (the default) means every event.\n"
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The endpoint's `https://` URL. Its host must resolve to public addresses.\n"
+                }
+            },
+            "requiredInputs": [
+                "eventTypes",
+                "url"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Webhook resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "What the endpoint is for.\n"
+                    },
+                    "disabledReason": {
+                        "type": "string",
+                        "description": "Why Valgrid turned the endpoint off, if it did.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the endpoint gets events. Defaults to true. Valgrid turns off an endpoint whose deliveries fail for 3 days; the next apply turns it on again.\n"
+                    },
+                    "eventTypes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Event types to send, such as `agent.health_changed`, `\u003cresource\u003e.*` for every event of a resource, or `*` for all.\n"
+                    },
+                    "namespaceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Only send events of these namespaces, which leaves out events that belong to none, such as users and API tokens. Empty (the default) means every event.\n"
+                    },
+                    "secret": {
+                        "type": "string",
+                        "description": "The signing secret (`whsec_...`), set when the endpoint is created. It is never returned again, so it is empty after an import.\n",
+                        "secret": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The endpoint's `https://` URL. Its host must resolve to public addresses.\n"
                     }
                 },
                 "type": "object"

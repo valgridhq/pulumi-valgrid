@@ -116,7 +116,7 @@ export class Rrset extends pulumi.CustomResource {
      */
     declare public readonly ttl: pulumi.Output<number>;
     /**
-     * Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+     * Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export interface RrsetState {
      */
     ttl?: pulumi.Input<number | undefined>;
     /**
-     * Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+     * Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface RrsetArgs {
      */
     ttl?: pulumi.Input<number | undefined>;
     /**
-     * Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+     * Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
      */
     type: pulumi.Input<string>;
     /**

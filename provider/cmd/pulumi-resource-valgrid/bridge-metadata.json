@@ -4,6 +4,14 @@
             "valgrid_agent": {
                 "current": "valgrid:index/agent:Agent"
             },
+            "valgrid_alert_channel": {
+                "current": "valgrid:index/alertChannel:AlertChannel",
+                "fields": {
+                    "namespace_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "valgrid_api_token": {
                 "current": "valgrid:index/apiToken:ApiToken",
                 "fields": {
@@ -28,6 +36,17 @@
             },
             "valgrid_user": {
                 "current": "valgrid:index/user:User"
+            },
+            "valgrid_webhook": {
+                "current": "valgrid:index/webhook:Webhook",
+                "fields": {
+                    "event_types": {
+                        "maxItemsOne": false
+                    },
+                    "namespace_ids": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "valgrid_zone": {
                 "current": "valgrid:index/zone:Zone"
@@ -60,11 +79,13 @@
     "default-resource-schema-fixups": {
         "resources": {
             "valgrid_agent": {},
+            "valgrid_alert_channel": {},
             "valgrid_api_token": {},
             "valgrid_namespace": {},
             "valgrid_rrset": {},
             "valgrid_team": {},
             "valgrid_user": {},
+            "valgrid_webhook": {},
             "valgrid_zone": {}
         }
     }

@@ -20,6 +20,7 @@
     },
     "files": [
         "agent.ts",
+        "alertChannel.ts",
         "apiToken.ts",
         "config/index.ts",
         "config/vars.ts",
@@ -38,6 +39,7 @@
         "types/output.ts",
         "user.ts",
         "utilities.ts",
+        "webhook.ts",
         "zone.ts"
     ]
 }

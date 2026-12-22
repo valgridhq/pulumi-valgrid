@@ -7,6 +7,7 @@ from . import _utilities
 import typing
 # Export this package's modules as members:
 from .agent import *
+from .alert_channel import *
 from .api_token import *
 from .get_namespace import *
 from .get_rrset import *
@@ -18,6 +19,7 @@ from .provider import *
 from .rrset import *
 from .team import *
 from .user import *
+from .webhook import *
 from .zone import *
 from ._inputs import *
 from . import outputs
@@ -38,6 +40,14 @@ _utilities.register(
   "fqn": "pulumi_valgrid",
   "classes": {
    "valgrid:index/agent:Agent": "Agent"
+  }
+ },
+ {
+  "pkg": "valgrid",
+  "mod": "index/alertChannel",
+  "fqn": "pulumi_valgrid",
+  "classes": {
+   "valgrid:index/alertChannel:AlertChannel": "AlertChannel"
   }
  },
  {
@@ -78,6 +88,14 @@ _utilities.register(
   "fqn": "pulumi_valgrid",
   "classes": {
    "valgrid:index/user:User": "User"
+  }
+ },
+ {
+  "pkg": "valgrid",
+  "mod": "index/webhook",
+  "fqn": "pulumi_valgrid",
+  "classes": {
+   "valgrid:index/webhook:Webhook": "Webhook"
   }
  },
  {

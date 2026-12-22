@@ -1,6 +1,6 @@
 module github.com/valgridhq/pulumi-valgrid/sdk
 
-go 1.27.5
+go 1.26.6
 
 require (
 	github.com/blang/semver v3.5.1+incompatible

@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "valgrid:index/agent:Agent":
 		r = &Agent{}
+	case "valgrid:index/alertChannel:AlertChannel":
+		r = &AlertChannel{}
 	case "valgrid:index/apiToken:ApiToken":
 		r = &ApiToken{}
 	case "valgrid:index/namespace:Namespace":
@@ -33,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Team{}
 	case "valgrid:index/user:User":
 		r = &User{}
+	case "valgrid:index/webhook:Webhook":
+		r = &Webhook{}
 	case "valgrid:index/zone:Zone":
 		r = &Zone{}
 	default:
@@ -73,6 +77,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"valgrid",
+		"index/alertChannel",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"valgrid",
 		"index/apiToken",
 		&module{version},
 	)
@@ -94,6 +103,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"valgrid",
 		"index/user",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"valgrid",
+		"index/webhook",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

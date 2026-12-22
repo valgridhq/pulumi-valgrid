@@ -10,6 +10,11 @@ export type Agent = import("./agent").Agent;
 export const Agent: typeof import("./agent").Agent = null as any;
 utilities.lazyLoad(exports, ["Agent"], () => require("./agent"));
 
+export { AlertChannelArgs, AlertChannelState } from "./alertChannel";
+export type AlertChannel = import("./alertChannel").AlertChannel;
+export const AlertChannel: typeof import("./alertChannel").AlertChannel = null as any;
+utilities.lazyLoad(exports, ["AlertChannel"], () => require("./alertChannel"));
+
 export { ApiTokenArgs, ApiTokenState } from "./apiToken";
 export type ApiToken = import("./apiToken").ApiToken;
 export const ApiToken: typeof import("./apiToken").ApiToken = null as any;
@@ -63,6 +68,11 @@ export type User = import("./user").User;
 export const User: typeof import("./user").User = null as any;
 utilities.lazyLoad(exports, ["User"], () => require("./user"));
 
+export { WebhookArgs, WebhookState } from "./webhook";
+export type Webhook = import("./webhook").Webhook;
+export const Webhook: typeof import("./webhook").Webhook = null as any;
+utilities.lazyLoad(exports, ["Webhook"], () => require("./webhook"));
+
 export { ZoneArgs, ZoneState } from "./zone";
 export type Zone = import("./zone").Zone;
 export const Zone: typeof import("./zone").Zone = null as any;
@@ -84,6 +94,8 @@ const _module = {
         switch (type) {
             case "valgrid:index/agent:Agent":
                 return new Agent(name, <any>undefined, { urn })
+            case "valgrid:index/alertChannel:AlertChannel":
+                return new AlertChannel(name, <any>undefined, { urn })
             case "valgrid:index/apiToken:ApiToken":
                 return new ApiToken(name, <any>undefined, { urn })
             case "valgrid:index/namespace:Namespace":
@@ -94,6 +106,8 @@ const _module = {
                 return new Team(name, <any>undefined, { urn })
             case "valgrid:index/user:User":
                 return new User(name, <any>undefined, { urn })
+            case "valgrid:index/webhook:Webhook":
+                return new Webhook(name, <any>undefined, { urn })
             case "valgrid:index/zone:Zone":
                 return new Zone(name, <any>undefined, { urn })
             default:
@@ -102,11 +116,13 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("valgrid", "index/agent", _module)
+pulumi.runtime.registerResourceModule("valgrid", "index/alertChannel", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/apiToken", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/namespace", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/rrset", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/team", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/user", _module)
+pulumi.runtime.registerResourceModule("valgrid", "index/webhook", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/zone", _module)
 pulumi.runtime.registerResourcePackage("valgrid", {
     version: utilities.getVersion(),

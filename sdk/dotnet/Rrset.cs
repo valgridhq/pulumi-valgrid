@@ -110,7 +110,7 @@ namespace Valgridhq.Valgrid
         public Output<int> Ttl { get; private set; } = null!;
 
         /// <summary>
-        /// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        /// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -193,7 +193,7 @@ namespace Valgridhq.Valgrid
         public Input<int>? Ttl { get; set; }
 
         /// <summary>
-        /// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        /// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -237,7 +237,7 @@ namespace Valgridhq.Valgrid
         public Input<int>? Ttl { get; set; }
 
         /// <summary>
-        /// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        /// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

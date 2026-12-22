@@ -28,7 +28,7 @@ class RrsetArgs:
         The set of arguments for constructing a Rrset resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] records: Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.
-        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.str] zone_id: Zone of the records. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.str] name: Name relative to the zone, such as `www` or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.int] ttl: Time to live in seconds. Defaults to 300.
@@ -57,7 +57,7 @@ class RrsetArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         """
         return pulumi.get(self, "type")
 
@@ -116,7 +116,7 @@ class _RrsetState:
         :param pulumi.Input[_builtins.str] name: Name relative to the zone, such as `www` or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] records: Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.
         :param pulumi.Input[_builtins.int] ttl: Time to live in seconds. Defaults to 300.
-        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.str] zone_id: Zone of the records. Changing it creates a new RRSet.
         """
         if name is not None:
@@ -170,7 +170,7 @@ class _RrsetState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         """
         return pulumi.get(self, "type")
 
@@ -266,7 +266,7 @@ class Rrset(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Name relative to the zone, such as `www` or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] records: Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.
         :param pulumi.Input[_builtins.int] ttl: Time to live in seconds. Defaults to 300.
-        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.str] zone_id: Zone of the records. Changing it creates a new RRSet.
         """
         ...
@@ -398,7 +398,7 @@ class Rrset(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Name relative to the zone, such as `www` or `_sip._tcp`; `@` (the default) is the zone apex and a leading `*` label makes a wildcard. Letter case is ignored. Changing it creates a new RRSet.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] records: Record data in zone file format, such as `10.0.0.10` for A, `10 mail.corp.internal.` for MX or `v=spf1 -all` for TXT. Target names without a trailing dot are relative to the zone. A CNAME has exactly one record.
         :param pulumi.Input[_builtins.int] ttl: Time to live in seconds. Defaults to 300.
-        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        :param pulumi.Input[_builtins.str] type: Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         :param pulumi.Input[_builtins.str] zone_id: Zone of the records. Changing it creates a new RRSet.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -456,7 +456,7 @@ class Rrset(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+        Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
         """
         return pulumi.get(self, "type")
 

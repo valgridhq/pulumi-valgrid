@@ -105,7 +105,7 @@ type Rrset struct {
 	Records pulumi.StringArrayOutput `pulumi:"records"`
 	// Time to live in seconds. Defaults to 300.
 	Ttl pulumi.IntOutput `pulumi:"ttl"`
-	// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+	// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// Zone of the records. Changing it creates a new RRSet.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -156,7 +156,7 @@ type rrsetState struct {
 	Records []string `pulumi:"records"`
 	// Time to live in seconds. Defaults to 300.
 	Ttl *int `pulumi:"ttl"`
-	// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+	// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 	Type *string `pulumi:"type"`
 	// Zone of the records. Changing it creates a new RRSet.
 	ZoneId *string `pulumi:"zoneId"`
@@ -169,7 +169,7 @@ type RrsetState struct {
 	Records pulumi.StringArrayInput
 	// Time to live in seconds. Defaults to 300.
 	Ttl pulumi.IntPtrInput
-	// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+	// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 	Type pulumi.StringPtrInput
 	// Zone of the records. Changing it creates a new RRSet.
 	ZoneId pulumi.StringPtrInput
@@ -192,7 +192,7 @@ type rrsetArgs struct {
 	Records []string `pulumi:"records"`
 	// Time to live in seconds. Defaults to 300.
 	Ttl *int `pulumi:"ttl"`
-	// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+	// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 	Type string `pulumi:"type"`
 	// Zone of the records. Changing it creates a new RRSet.
 	ZoneId string `pulumi:"zoneId"`
@@ -206,7 +206,7 @@ type RrsetArgs struct {
 	Records pulumi.StringArrayInput
 	// Time to live in seconds. Defaults to 300.
 	Ttl pulumi.IntPtrInput
-	// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+	// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 	Type pulumi.StringInput
 	// Zone of the records. Changing it creates a new RRSet.
 	ZoneId pulumi.StringInput
@@ -314,7 +314,7 @@ func (o RrsetOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rrset) pulumi.IntOutput { return v.Ttl }).(pulumi.IntOutput)
 }
 
-// Record type: one of A, AAAA, CAA, CNAME, MX, NS, PTR, SRV, TXT. Changing it creates a new RRSet.
+// Record type: one of A, AAAA, CAA, CNAME, HTTPS, MX, NS, PTR, SRV, SSHFP, SVCB, TLSA, TXT. Changing it creates a new RRSet.
 func (o RrsetOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rrset) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
