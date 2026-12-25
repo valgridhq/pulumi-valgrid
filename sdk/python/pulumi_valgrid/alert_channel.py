@@ -34,7 +34,7 @@ class AlertChannelArgs:
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
         :param pulumi.Input[_builtins.str] email: Address of an `email` channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
         :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
@@ -106,7 +106,7 @@ class AlertChannelArgs:
     @pulumi.getter(name="namespaceIds")
     def namespace_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         """
         return pulumi.get(self, "namespace_ids")
 
@@ -172,7 +172,7 @@ class _AlertChannelState:
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
         :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] pagerduty_key_hint: The last characters of the PagerDuty integration key.
         :param pulumi.Input[_builtins.str] slack_webhook_hint: The last characters of the Slack webhook URL.
@@ -255,7 +255,7 @@ class _AlertChannelState:
     @pulumi.getter(name="namespaceIds")
     def namespace_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         """
         return pulumi.get(self, "namespace_ids")
 
@@ -352,7 +352,7 @@ class AlertChannel(pulumi.CustomResource):
                  teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
+        Sends alerts (an agent stopped checking in, failed to apply its configuration, or fell behind; a check failed) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
 
         ## Example Usage
 
@@ -402,7 +402,7 @@ class AlertChannel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
         :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
         :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
@@ -414,7 +414,7 @@ class AlertChannel(pulumi.CustomResource):
                  args: AlertChannelArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
+        Sends alerts (an agent stopped checking in, failed to apply its configuration, or fell behind; a check failed) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
 
         ## Example Usage
 
@@ -539,7 +539,7 @@ class AlertChannel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
         :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] pagerduty_key_hint: The last characters of the PagerDuty integration key.
         :param pulumi.Input[_builtins.str] slack_webhook_hint: The last characters of the Slack webhook URL.
@@ -628,7 +628,7 @@ class AlertChannel(pulumi.CustomResource):
     @pulumi.getter(name="namespaceIds")
     def namespace_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         """
         return pulumi.get(self, "namespace_ids")
 

@@ -20,6 +20,14 @@
                     }
                 }
             },
+            "valgrid_check": {
+                "current": "valgrid:index/check:Check",
+                "fields": {
+                    "agent_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "valgrid_namespace": {
                 "current": "valgrid:index/namespace:Namespace"
             },
@@ -81,6 +89,7 @@
             "valgrid_agent": {},
             "valgrid_alert_channel": {},
             "valgrid_api_token": {},
+            "valgrid_check": {},
             "valgrid_namespace": {},
             "valgrid_rrset": {},
             "valgrid_team": {},

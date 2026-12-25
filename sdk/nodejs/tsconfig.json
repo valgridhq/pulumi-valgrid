@@ -22,6 +22,7 @@
         "agent.ts",
         "alertChannel.ts",
         "apiToken.ts",
+        "check.ts",
         "config/index.ts",
         "config/vars.ts",
         "getNamespace.ts",

@@ -12,7 +12,7 @@ import (
 	"github.com/valgridhq/pulumi-valgrid/sdk/go/valgrid/internal"
 )
 
-// Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
+// Sends alerts (an agent stopped checking in, failed to apply its configuration, or fell behind; a check failed) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
 //
 // ## Example Usage
 //
@@ -96,7 +96,7 @@ type AlertChannel struct {
 	Kind pulumi.StringOutput `pulumi:"kind"`
 	// Channel name, such as `On-call`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+	// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 	NamespaceIds pulumi.StringArrayOutput `pulumi:"namespaceIds"`
 	// Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
 	PagerdutyIntegrationKey pulumi.StringPtrOutput `pulumi:"pagerdutyIntegrationKey"`
@@ -171,7 +171,7 @@ type alertChannelState struct {
 	Kind *string `pulumi:"kind"`
 	// Channel name, such as `On-call`.
 	Name *string `pulumi:"name"`
-	// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+	// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 	NamespaceIds []string `pulumi:"namespaceIds"`
 	// Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
 	PagerdutyIntegrationKey *string `pulumi:"pagerdutyIntegrationKey"`
@@ -196,7 +196,7 @@ type AlertChannelState struct {
 	Kind pulumi.StringPtrInput
 	// Channel name, such as `On-call`.
 	Name pulumi.StringPtrInput
-	// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+	// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 	NamespaceIds pulumi.StringArrayInput
 	// Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
 	PagerdutyIntegrationKey pulumi.StringPtrInput
@@ -231,7 +231,7 @@ type alertChannelArgs struct {
 	Kind string `pulumi:"kind"`
 	// Channel name, such as `On-call`.
 	Name string `pulumi:"name"`
-	// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+	// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 	NamespaceIds []string `pulumi:"namespaceIds"`
 	// Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
 	PagerdutyIntegrationKey *string `pulumi:"pagerdutyIntegrationKey"`
@@ -251,7 +251,7 @@ type AlertChannelArgs struct {
 	Kind pulumi.StringInput
 	// Channel name, such as `On-call`.
 	Name pulumi.StringInput
-	// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+	// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 	NamespaceIds pulumi.StringArrayInput
 	// Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
 	PagerdutyIntegrationKey pulumi.StringPtrInput
@@ -368,7 +368,7 @@ func (o AlertChannelOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertChannel) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
 func (o AlertChannelOutput) NamespaceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlertChannel) pulumi.StringArrayOutput { return v.NamespaceIds }).(pulumi.StringArrayOutput)
 }

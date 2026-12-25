@@ -15,9 +15,79 @@ else:
 from . import _utilities
 
 __all__ = [
+    'CheckFailoverArgs',
+    'CheckFailoverArgsDict',
     'ZoneSoaArgs',
     'ZoneSoaArgsDict',
 ]
+
+class CheckFailoverArgsDict(TypedDict):
+    mode: pulumi.Input[_builtins.str]
+    """
+    `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
+    """
+    backup_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP address to answer with. Required for `backup`.
+    """
+    switch_back: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
+    """
+
+@pulumi.input_type
+class CheckFailoverArgs:
+    def __init__(__self__, *,
+                 mode: pulumi.Input[_builtins.str],
+                 backup_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 switch_back: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] mode: `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
+        :param pulumi.Input[_builtins.str] backup_address: IP address to answer with. Required for `backup`.
+        :param pulumi.Input[_builtins.str] switch_back: When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
+        """
+        pulumi.set(__self__, "mode", mode)
+        if backup_address is not None:
+            pulumi.set(__self__, "backup_address", backup_address)
+        if switch_back is not None:
+            pulumi.set(__self__, "switch_back", switch_back)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupAddress")
+    def backup_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP address to answer with. Required for `backup`.
+        """
+        return pulumi.get(self, "backup_address")
+
+    @backup_address.setter
+    def backup_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="switchBack")
+    def switch_back(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
+        """
+        return pulumi.get(self, "switch_back")
+
+    @switch_back.setter
+    def switch_back(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "switch_back", value)
+
 
 class ZoneSoaArgsDict(TypedDict):
     expire: NotRequired[pulumi.Input[Optional[_builtins.int]]]

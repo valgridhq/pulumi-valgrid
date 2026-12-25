@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlertChannel{}
 	case "valgrid:index/apiToken:ApiToken":
 		r = &ApiToken{}
+	case "valgrid:index/check:Check":
+		r = &Check{}
 	case "valgrid:index/namespace:Namespace":
 		r = &Namespace{}
 	case "valgrid:index/rrset:Rrset":
@@ -83,6 +85,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"valgrid",
 		"index/apiToken",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"valgrid",
+		"index/check",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

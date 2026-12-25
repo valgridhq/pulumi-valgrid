@@ -5,6 +5,21 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface CheckFailover {
+    /**
+     * IP address to answer with. Required for `backup`.
+     */
+    backupAddress?: string;
+    /**
+     * `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
+     */
+    mode: string;
+    /**
+     * When the name goes back to its own addresses once they work again: `after5Checks` (the default), `after15Minutes`, `after1Hour`, or `never` until someone does it.
+     */
+    switchBack: string;
+}
+
 export interface GetZoneSoa {
     /**
      * Expire time in seconds.

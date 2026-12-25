@@ -65,7 +65,8 @@ pulumi config set valgrid:apiKey vgt_... --secret
 | `Team` | A group of users |
 | `User` | A person in your Valgrid account |
 | `ApiToken` | An API token of the user whose token Pulumi uses; its `credential` is a secret |
-| `AlertChannel` | An email address or Slack webhook for agent health alerts; `slackWebhookUrl` is a secret |
+| `AlertChannel` | An email address, Slack or Microsoft Teams webhook, or PagerDuty key for alerts; webhooks and keys are secrets |
+| `Check` | A check, run by your agents, that an internal name resolves and answers |
 | `Webhook` | An HTTPS endpoint that gets your events as signed webhooks; `secret` is a secret |
 
 Each has a lookup function (`getNamespace`, `getZone`, `getRrset`, `getTeam`, `getUser`) to use objects that

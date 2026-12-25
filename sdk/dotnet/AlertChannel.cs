@@ -11,7 +11,7 @@ using Pulumi;
 namespace Valgridhq.Valgrid
 {
     /// <summary>
-    /// Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
+    /// Sends alerts (an agent stopped checking in, failed to apply its configuration, or fell behind; a check failed) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
     /// 
     /// ## Example Usage
     /// 
@@ -102,7 +102,7 @@ namespace Valgridhq.Valgrid
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        /// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         /// </summary>
         [Output("namespaceIds")]
         public Output<ImmutableArray<string>> NamespaceIds { get; private set; } = null!;
@@ -224,7 +224,7 @@ namespace Valgridhq.Valgrid
         private InputList<string>? _namespaceIds;
 
         /// <summary>
-        /// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        /// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         /// </summary>
         public InputList<string> NamespaceIds
         {
@@ -316,7 +316,7 @@ namespace Valgridhq.Valgrid
         private InputList<string>? _namespaceIds;
 
         /// <summary>
-        /// Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        /// Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
         /// </summary>
         public InputList<string> NamespaceIds
         {

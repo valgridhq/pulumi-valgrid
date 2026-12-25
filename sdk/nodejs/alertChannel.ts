@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
+ * Sends alerts (an agent stopped checking in, failed to apply its configuration, or fell behind; a check failed) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
  *
  * ## Example Usage
  *
@@ -108,7 +108,7 @@ export class AlertChannel extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+     * Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
      */
     declare public readonly namespaceIds: pulumi.Output<string[]>;
     /**
@@ -208,7 +208,7 @@ export interface AlertChannelState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+     * Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
      */
     namespaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -258,7 +258,7 @@ export interface AlertChannelArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+     * Namespaces whose agents and checks the channel alerts about. Empty (the default) means every namespace.
      */
     namespaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

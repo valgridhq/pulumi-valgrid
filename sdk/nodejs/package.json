@@ -1,6 +1,6 @@
 {
     "name": "@valgridhq/pulumi-valgrid",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "A Pulumi package for managing Valgrid internal DNS: namespaces, zones, records, agents, teams, users and API tokens.",
     "keywords": [
         "valgrid",
@@ -24,7 +24,7 @@
     "pulumi": {
         "resource": true,
         "name": "valgrid",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "server": "github://api.github.com/valgridhq/pulumi-valgrid"
     }
 }

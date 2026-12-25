@@ -20,6 +20,11 @@ export type ApiToken = import("./apiToken").ApiToken;
 export const ApiToken: typeof import("./apiToken").ApiToken = null as any;
 utilities.lazyLoad(exports, ["ApiToken"], () => require("./apiToken"));
 
+export { CheckArgs, CheckState } from "./check";
+export type Check = import("./check").Check;
+export const Check: typeof import("./check").Check = null as any;
+utilities.lazyLoad(exports, ["Check"], () => require("./check"));
+
 export { GetNamespaceArgs, GetNamespaceResult, GetNamespaceOutputArgs } from "./getNamespace";
 export const getNamespace: typeof import("./getNamespace").getNamespace = null as any;
 export const getNamespaceOutput: typeof import("./getNamespace").getNamespaceOutput = null as any;
@@ -98,6 +103,8 @@ const _module = {
                 return new AlertChannel(name, <any>undefined, { urn })
             case "valgrid:index/apiToken:ApiToken":
                 return new ApiToken(name, <any>undefined, { urn })
+            case "valgrid:index/check:Check":
+                return new Check(name, <any>undefined, { urn })
             case "valgrid:index/namespace:Namespace":
                 return new Namespace(name, <any>undefined, { urn })
             case "valgrid:index/rrset:Rrset":
@@ -118,6 +125,7 @@ const _module = {
 pulumi.runtime.registerResourceModule("valgrid", "index/agent", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/alertChannel", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/apiToken", _module)
+pulumi.runtime.registerResourceModule("valgrid", "index/check", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/namespace", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/rrset", _module)
 pulumi.runtime.registerResourceModule("valgrid", "index/team", _module)

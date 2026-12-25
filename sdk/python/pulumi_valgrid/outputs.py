@@ -15,9 +15,71 @@ else:
 from . import _utilities
 
 __all__ = [
+    'CheckFailover',
     'ZoneSoa',
     'GetZoneSoaResult',
 ]
+
+@pulumi.output_type
+class CheckFailover(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backupAddress":
+            suggest = "backup_address"
+        elif key == "switchBack":
+            suggest = "switch_back"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CheckFailover. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CheckFailover.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CheckFailover.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 mode: _builtins.str,
+                 backup_address: Optional[_builtins.str] = None,
+                 switch_back: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str mode: `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
+        :param _builtins.str backup_address: IP address to answer with. Required for `backup`.
+        :param _builtins.str switch_back: When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
+        """
+        pulumi.set(__self__, "mode", mode)
+        if backup_address is not None:
+            pulumi.set(__self__, "backup_address", backup_address)
+        if switch_back is not None:
+            pulumi.set(__self__, "switch_back", switch_back)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter(name="backupAddress")
+    def backup_address(self) -> Optional[_builtins.str]:
+        """
+        IP address to answer with. Required for `backup`.
+        """
+        return pulumi.get(self, "backup_address")
+
+    @_builtins.property
+    @pulumi.getter(name="switchBack")
+    def switch_back(self) -> Optional[_builtins.str]:
+        """
+        When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
+        """
+        return pulumi.get(self, "switch_back")
+
 
 @pulumi.output_type
 class ZoneSoa(dict):

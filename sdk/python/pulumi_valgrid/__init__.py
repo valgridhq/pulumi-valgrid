@@ -9,6 +9,7 @@ import typing
 from .agent import *
 from .alert_channel import *
 from .api_token import *
+from .check import *
 from .get_namespace import *
 from .get_rrset import *
 from .get_team import *
@@ -56,6 +57,14 @@ _utilities.register(
   "fqn": "pulumi_valgrid",
   "classes": {
    "valgrid:index/apiToken:ApiToken": "ApiToken"
+  }
+ },
+ {
+  "pkg": "valgrid",
+  "mod": "index/check",
+  "fqn": "pulumi_valgrid",
+  "classes": {
+   "valgrid:index/check:Check": "Check"
   }
  },
  {

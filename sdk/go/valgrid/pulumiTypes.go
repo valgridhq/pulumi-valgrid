@@ -13,6 +13,181 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type CheckFailover struct {
+	// IP address to answer with. Required for `backup`.
+	BackupAddress *string `pulumi:"backupAddress"`
+	// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
+	Mode string `pulumi:"mode"`
+	// When the name goes back to its own addresses once they work again: `after5Checks` (the default), `after15Minutes`, `after1Hour`, or `never` until someone does it.
+	SwitchBack *string `pulumi:"switchBack"`
+}
+
+// CheckFailoverInput is an input type that accepts CheckFailoverArgs and CheckFailoverOutput values.
+// You can construct a concrete instance of `CheckFailoverInput` via:
+//
+//	CheckFailoverArgs{...}
+type CheckFailoverInput interface {
+	pulumi.Input
+
+	ToCheckFailoverOutput() CheckFailoverOutput
+	ToCheckFailoverOutputWithContext(context.Context) CheckFailoverOutput
+}
+
+type CheckFailoverArgs struct {
+	// IP address to answer with. Required for `backup`.
+	BackupAddress pulumi.StringPtrInput `pulumi:"backupAddress"`
+	// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
+	Mode pulumi.StringInput `pulumi:"mode"`
+	// When the name goes back to its own addresses once they work again: `after5Checks` (the default), `after15Minutes`, `after1Hour`, or `never` until someone does it.
+	SwitchBack pulumi.StringPtrInput `pulumi:"switchBack"`
+}
+
+func (CheckFailoverArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CheckFailover)(nil)).Elem()
+}
+
+func (i CheckFailoverArgs) ToCheckFailoverOutput() CheckFailoverOutput {
+	return i.ToCheckFailoverOutputWithContext(context.Background())
+}
+
+func (i CheckFailoverArgs) ToCheckFailoverOutputWithContext(ctx context.Context) CheckFailoverOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CheckFailoverOutput)
+}
+
+func (i CheckFailoverArgs) ToCheckFailoverPtrOutput() CheckFailoverPtrOutput {
+	return i.ToCheckFailoverPtrOutputWithContext(context.Background())
+}
+
+func (i CheckFailoverArgs) ToCheckFailoverPtrOutputWithContext(ctx context.Context) CheckFailoverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CheckFailoverOutput).ToCheckFailoverPtrOutputWithContext(ctx)
+}
+
+// CheckFailoverPtrInput is an input type that accepts CheckFailoverArgs, CheckFailoverPtr and CheckFailoverPtrOutput values.
+// You can construct a concrete instance of `CheckFailoverPtrInput` via:
+//
+//	        CheckFailoverArgs{...}
+//
+//	or:
+//
+//	        nil
+type CheckFailoverPtrInput interface {
+	pulumi.Input
+
+	ToCheckFailoverPtrOutput() CheckFailoverPtrOutput
+	ToCheckFailoverPtrOutputWithContext(context.Context) CheckFailoverPtrOutput
+}
+
+type checkFailoverPtrType CheckFailoverArgs
+
+func CheckFailoverPtr(v *CheckFailoverArgs) CheckFailoverPtrInput {
+	return (*checkFailoverPtrType)(v)
+}
+
+func (*checkFailoverPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CheckFailover)(nil)).Elem()
+}
+
+func (i *checkFailoverPtrType) ToCheckFailoverPtrOutput() CheckFailoverPtrOutput {
+	return i.ToCheckFailoverPtrOutputWithContext(context.Background())
+}
+
+func (i *checkFailoverPtrType) ToCheckFailoverPtrOutputWithContext(ctx context.Context) CheckFailoverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CheckFailoverPtrOutput)
+}
+
+type CheckFailoverOutput struct{ *pulumi.OutputState }
+
+func (CheckFailoverOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CheckFailover)(nil)).Elem()
+}
+
+func (o CheckFailoverOutput) ToCheckFailoverOutput() CheckFailoverOutput {
+	return o
+}
+
+func (o CheckFailoverOutput) ToCheckFailoverOutputWithContext(ctx context.Context) CheckFailoverOutput {
+	return o
+}
+
+func (o CheckFailoverOutput) ToCheckFailoverPtrOutput() CheckFailoverPtrOutput {
+	return o.ToCheckFailoverPtrOutputWithContext(context.Background())
+}
+
+func (o CheckFailoverOutput) ToCheckFailoverPtrOutputWithContext(ctx context.Context) CheckFailoverPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CheckFailover) *CheckFailover {
+		return &v
+	}).(CheckFailoverPtrOutput)
+}
+
+// IP address to answer with. Required for `backup`.
+func (o CheckFailoverOutput) BackupAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CheckFailover) *string { return v.BackupAddress }).(pulumi.StringPtrOutput)
+}
+
+// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
+func (o CheckFailoverOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v CheckFailover) string { return v.Mode }).(pulumi.StringOutput)
+}
+
+// When the name goes back to its own addresses once they work again: `after5Checks` (the default), `after15Minutes`, `after1Hour`, or `never` until someone does it.
+func (o CheckFailoverOutput) SwitchBack() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CheckFailover) *string { return v.SwitchBack }).(pulumi.StringPtrOutput)
+}
+
+type CheckFailoverPtrOutput struct{ *pulumi.OutputState }
+
+func (CheckFailoverPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CheckFailover)(nil)).Elem()
+}
+
+func (o CheckFailoverPtrOutput) ToCheckFailoverPtrOutput() CheckFailoverPtrOutput {
+	return o
+}
+
+func (o CheckFailoverPtrOutput) ToCheckFailoverPtrOutputWithContext(ctx context.Context) CheckFailoverPtrOutput {
+	return o
+}
+
+func (o CheckFailoverPtrOutput) Elem() CheckFailoverOutput {
+	return o.ApplyT(func(v *CheckFailover) CheckFailover {
+		if v != nil {
+			return *v
+		}
+		var ret CheckFailover
+		return ret
+	}).(CheckFailoverOutput)
+}
+
+// IP address to answer with. Required for `backup`.
+func (o CheckFailoverPtrOutput) BackupAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CheckFailover) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BackupAddress
+	}).(pulumi.StringPtrOutput)
+}
+
+// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
+func (o CheckFailoverPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CheckFailover) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+// When the name goes back to its own addresses once they work again: `after5Checks` (the default), `after15Minutes`, `after1Hour`, or `never` until someone does it.
+func (o CheckFailoverPtrOutput) SwitchBack() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CheckFailover) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SwitchBack
+	}).(pulumi.StringPtrOutput)
+}
+
 type ZoneSoa struct {
 	// Expire time in seconds.
 	Expire *int `pulumi:"expire"`
@@ -371,9 +546,13 @@ func (o GetZoneSoaOutput) Ttl() pulumi.IntOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CheckFailoverInput)(nil)).Elem(), CheckFailoverArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CheckFailoverPtrInput)(nil)).Elem(), CheckFailoverArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZoneSoaInput)(nil)).Elem(), ZoneSoaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZoneSoaPtrInput)(nil)).Elem(), ZoneSoaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZoneSoaInput)(nil)).Elem(), GetZoneSoaArgs{})
+	pulumi.RegisterOutputType(CheckFailoverOutput{})
+	pulumi.RegisterOutputType(CheckFailoverPtrOutput{})
 	pulumi.RegisterOutputType(ZoneSoaOutput{})
 	pulumi.RegisterOutputType(ZoneSoaPtrOutput{})
 	pulumi.RegisterOutputType(GetZoneSoaOutput{})

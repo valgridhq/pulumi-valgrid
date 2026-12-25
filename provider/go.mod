@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
-	github.com/valgridhq/terraform-provider-valgrid v0.3.0
+	github.com/valgridhq/terraform-provider-valgrid v0.4.0
 )
 
 require (
