@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address or a Slack channel, besides the owners and admins who get them by email. Slack channels need the Pro plan or higher. Changing the kind, address or webhook creates a new channel.
+ * Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
  *
  * ## Example Usage
  *
@@ -27,14 +27,26 @@ import * as utilities from "./utilities";
  *     name: "#dns-ops",
  *     slackWebhookUrl: slackWebhookUrl,
  * });
+ * const teamsWebhookUrl = config.require("teamsWebhookUrl");
+ * const noc = new valgrid.AlertChannel("noc", {
+ *     kind: "teams",
+ *     name: "NOC team",
+ *     teamsWebhookUrl: teamsWebhookUrl,
+ * });
+ * const pagerdutyIntegrationKey = config.require("pagerdutyIntegrationKey");
+ * const pager = new valgrid.AlertChannel("pager", {
+ *     kind: "pagerduty",
+ *     name: "DNS on-call",
+ *     pagerdutyIntegrationKey: pagerdutyIntegrationKey,
+ * });
  * ```
  *
  * ## Import
  *
  * The `pulumi import` command can be used, for example:
  *
- * The Slack webhook URL is never returned: after importing a Slack channel,
- * the URL in your configuration is stored as is.
+ * Webhook URLs and keys are never returned: after importing a channel that has
+ * one, the value in your configuration is stored as is.
  *
  * ```sh
  * $ pulumi import valgrid:index/alertChannel:AlertChannel ops 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07
@@ -88,7 +100,7 @@ export class AlertChannel extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * `email` or `slack`.
+     * `email`, `slack`, `teams` or `pagerduty`.
      */
     declare public readonly kind: pulumi.Output<string>;
     /**
@@ -100,6 +112,14 @@ export class AlertChannel extends pulumi.CustomResource {
      */
     declare public readonly namespaceIds: pulumi.Output<string[]>;
     /**
+     * Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
+     */
+    declare public readonly pagerdutyIntegrationKey: pulumi.Output<string | undefined>;
+    /**
+     * The last characters of the PagerDuty integration key.
+     */
+    declare public /*out*/ readonly pagerdutyKeyHint: pulumi.Output<string>;
+    /**
      * The last characters of the Slack webhook URL.
      */
     declare public /*out*/ readonly slackWebhookHint: pulumi.Output<string>;
@@ -107,6 +127,14 @@ export class AlertChannel extends pulumi.CustomResource {
      * Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
      */
     declare public readonly slackWebhookUrl: pulumi.Output<string | undefined>;
+    /**
+     * The last characters of the Teams webhook URL.
+     */
+    declare public /*out*/ readonly teamsWebhookHint: pulumi.Output<string>;
+    /**
+     * Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slackWebhookUrl`.
+     */
+    declare public readonly teamsWebhookUrl: pulumi.Output<string | undefined>;
 
     /**
      * Create a AlertChannel resource with the given unique name, arguments, and options.
@@ -126,8 +154,12 @@ export class AlertChannel extends pulumi.CustomResource {
             resourceInputs["kind"] = state?.kind;
             resourceInputs["name"] = state?.name;
             resourceInputs["namespaceIds"] = state?.namespaceIds;
+            resourceInputs["pagerdutyIntegrationKey"] = state?.pagerdutyIntegrationKey;
+            resourceInputs["pagerdutyKeyHint"] = state?.pagerdutyKeyHint;
             resourceInputs["slackWebhookHint"] = state?.slackWebhookHint;
             resourceInputs["slackWebhookUrl"] = state?.slackWebhookUrl;
+            resourceInputs["teamsWebhookHint"] = state?.teamsWebhookHint;
+            resourceInputs["teamsWebhookUrl"] = state?.teamsWebhookUrl;
         } else {
             const args = argsOrState as AlertChannelArgs | undefined;
             if (args?.kind === undefined && !opts.urn) {
@@ -141,11 +173,15 @@ export class AlertChannel extends pulumi.CustomResource {
             resourceInputs["kind"] = args?.kind;
             resourceInputs["name"] = args?.name;
             resourceInputs["namespaceIds"] = args?.namespaceIds;
+            resourceInputs["pagerdutyIntegrationKey"] = args?.pagerdutyIntegrationKey ? pulumi.secret(args.pagerdutyIntegrationKey) : undefined;
             resourceInputs["slackWebhookUrl"] = args?.slackWebhookUrl ? pulumi.secret(args.slackWebhookUrl) : undefined;
+            resourceInputs["teamsWebhookUrl"] = args?.teamsWebhookUrl ? pulumi.secret(args.teamsWebhookUrl) : undefined;
+            resourceInputs["pagerdutyKeyHint"] = undefined /*out*/;
             resourceInputs["slackWebhookHint"] = undefined /*out*/;
+            resourceInputs["teamsWebhookHint"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["slackWebhookUrl"] };
+        const secretOpts = { additionalSecretOutputs: ["pagerdutyIntegrationKey", "slackWebhookUrl", "teamsWebhookUrl"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(AlertChannel.__pulumiType, name, resourceInputs, opts);
     }
@@ -164,7 +200,7 @@ export interface AlertChannelState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * `email` or `slack`.
+     * `email`, `slack`, `teams` or `pagerduty`.
      */
     kind?: pulumi.Input<string | undefined>;
     /**
@@ -176,6 +212,14 @@ export interface AlertChannelState {
      */
     namespaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
+     */
+    pagerdutyIntegrationKey?: pulumi.Input<string | undefined>;
+    /**
+     * The last characters of the PagerDuty integration key.
+     */
+    pagerdutyKeyHint?: pulumi.Input<string | undefined>;
+    /**
      * The last characters of the Slack webhook URL.
      */
     slackWebhookHint?: pulumi.Input<string | undefined>;
@@ -183,6 +227,14 @@ export interface AlertChannelState {
      * Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
      */
     slackWebhookUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The last characters of the Teams webhook URL.
+     */
+    teamsWebhookHint?: pulumi.Input<string | undefined>;
+    /**
+     * Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slackWebhookUrl`.
+     */
+    teamsWebhookUrl?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -198,7 +250,7 @@ export interface AlertChannelArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * `email` or `slack`.
+     * `email`, `slack`, `teams` or `pagerduty`.
      */
     kind: pulumi.Input<string>;
     /**
@@ -210,7 +262,15 @@ export interface AlertChannelArgs {
      */
     namespaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slackWebhookUrl`.
+     */
+    pagerdutyIntegrationKey?: pulumi.Input<string | undefined>;
+    /**
      * Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
      */
     slackWebhookUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slackWebhookUrl`.
+     */
+    teamsWebhookUrl?: pulumi.Input<string | undefined>;
 }

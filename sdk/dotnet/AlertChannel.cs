@@ -11,7 +11,7 @@ using Pulumi;
 namespace Valgridhq.Valgrid
 {
     /// <summary>
-    /// Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address or a Slack channel, besides the owners and admins who get them by email. Slack channels need the Pro plan or higher. Changing the kind, address or webhook creates a new channel.
+    /// Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
     /// 
     /// ## Example Usage
     /// 
@@ -44,6 +44,22 @@ namespace Valgridhq.Valgrid
     ///         SlackWebhookUrl = slackWebhookUrl,
     ///     });
     /// 
+    ///     var teamsWebhookUrl = config.Require("teamsWebhookUrl");
+    ///     var noc = new Valgrid.AlertChannel("noc", new()
+    ///     {
+    ///         Kind = "teams",
+    ///         Name = "NOC team",
+    ///         TeamsWebhookUrl = teamsWebhookUrl,
+    ///     });
+    /// 
+    ///     var pagerdutyIntegrationKey = config.Require("pagerdutyIntegrationKey");
+    ///     var pager = new Valgrid.AlertChannel("pager", new()
+    ///     {
+    ///         Kind = "pagerduty",
+    ///         Name = "DNS on-call",
+    ///         PagerdutyIntegrationKey = pagerdutyIntegrationKey,
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -51,8 +67,8 @@ namespace Valgridhq.Valgrid
     /// 
     /// The `pulumi import` command can be used, for example:
     /// 
-    /// The Slack webhook URL is never returned: after importing a Slack channel,
-    /// the URL in your configuration is stored as is.
+    /// Webhook URLs and keys are never returned: after importing a channel that has
+    /// one, the value in your configuration is stored as is.
     /// 
     /// ```sh
     /// $ pulumi import valgrid:index/alertChannel:AlertChannel ops 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07
@@ -74,7 +90,7 @@ namespace Valgridhq.Valgrid
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// `Email` or `Slack`.
+        /// `Email`, `Slack`, `Teams` or `Pagerduty`.
         /// </summary>
         [Output("kind")]
         public Output<string> Kind { get; private set; } = null!;
@@ -92,6 +108,18 @@ namespace Valgridhq.Valgrid
         public Output<ImmutableArray<string>> NamespaceIds { get; private set; } = null!;
 
         /// <summary>
+        /// Integration key of the Events API V2 integration of a `Pagerduty` channel's PagerDuty service. Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        [Output("pagerdutyIntegrationKey")]
+        public Output<string?> PagerdutyIntegrationKey { get; private set; } = null!;
+
+        /// <summary>
+        /// The last characters of the PagerDuty integration key.
+        /// </summary>
+        [Output("pagerdutyKeyHint")]
+        public Output<string> PagerdutyKeyHint { get; private set; } = null!;
+
+        /// <summary>
         /// The last characters of the Slack webhook URL.
         /// </summary>
         [Output("slackWebhookHint")]
@@ -102,6 +130,18 @@ namespace Valgridhq.Valgrid
         /// </summary>
         [Output("slackWebhookUrl")]
         public Output<string?> SlackWebhookUrl { get; private set; } = null!;
+
+        /// <summary>
+        /// The last characters of the Teams webhook URL.
+        /// </summary>
+        [Output("teamsWebhookHint")]
+        public Output<string> TeamsWebhookHint { get; private set; } = null!;
+
+        /// <summary>
+        /// Webhook URL of the Microsoft Teams workflow of a `Teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        [Output("teamsWebhookUrl")]
+        public Output<string?> TeamsWebhookUrl { get; private set; } = null!;
 
 
         /// <summary>
@@ -129,7 +169,9 @@ namespace Valgridhq.Valgrid
                 PluginDownloadURL = "github://api.github.com/valgridhq/pulumi-valgrid",
                 AdditionalSecretOutputs =
                 {
+                    "pagerdutyIntegrationKey",
                     "slackWebhookUrl",
+                    "teamsWebhookUrl",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -167,7 +209,7 @@ namespace Valgridhq.Valgrid
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// `Email` or `Slack`.
+        /// `Email`, `Slack`, `Teams` or `Pagerduty`.
         /// </summary>
         [Input("kind", required: true)]
         public Input<string> Kind { get; set; } = null!;
@@ -190,6 +232,22 @@ namespace Valgridhq.Valgrid
             set => _namespaceIds = value;
         }
 
+        [Input("pagerdutyIntegrationKey")]
+        private Input<string>? _pagerdutyIntegrationKey;
+
+        /// <summary>
+        /// Integration key of the Events API V2 integration of a `Pagerduty` channel's PagerDuty service. Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        public Input<string>? PagerdutyIntegrationKey
+        {
+            get => _pagerdutyIntegrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _pagerdutyIntegrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("slackWebhookUrl")]
         private Input<string>? _slackWebhookUrl;
 
@@ -203,6 +261,22 @@ namespace Valgridhq.Valgrid
             {
                 var emptySecret = Output.CreateSecret(0);
                 _slackWebhookUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("teamsWebhookUrl")]
+        private Input<string>? _teamsWebhookUrl;
+
+        /// <summary>
+        /// Webhook URL of the Microsoft Teams workflow of a `Teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        public Input<string>? TeamsWebhookUrl
+        {
+            get => _teamsWebhookUrl;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _teamsWebhookUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
 
@@ -227,7 +301,7 @@ namespace Valgridhq.Valgrid
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// `Email` or `Slack`.
+        /// `Email`, `Slack`, `Teams` or `Pagerduty`.
         /// </summary>
         [Input("kind")]
         public Input<string>? Kind { get; set; }
@@ -250,6 +324,28 @@ namespace Valgridhq.Valgrid
             set => _namespaceIds = value;
         }
 
+        [Input("pagerdutyIntegrationKey")]
+        private Input<string>? _pagerdutyIntegrationKey;
+
+        /// <summary>
+        /// Integration key of the Events API V2 integration of a `Pagerduty` channel's PagerDuty service. Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        public Input<string>? PagerdutyIntegrationKey
+        {
+            get => _pagerdutyIntegrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _pagerdutyIntegrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The last characters of the PagerDuty integration key.
+        /// </summary>
+        [Input("pagerdutyKeyHint")]
+        public Input<string>? PagerdutyKeyHint { get; set; }
+
         /// <summary>
         /// The last characters of the Slack webhook URL.
         /// </summary>
@@ -269,6 +365,28 @@ namespace Valgridhq.Valgrid
             {
                 var emptySecret = Output.CreateSecret(0);
                 _slackWebhookUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The last characters of the Teams webhook URL.
+        /// </summary>
+        [Input("teamsWebhookHint")]
+        public Input<string>? TeamsWebhookHint { get; set; }
+
+        [Input("teamsWebhookUrl")]
+        private Input<string>? _teamsWebhookUrl;
+
+        /// <summary>
+        /// Webhook URL of the Microsoft Teams workflow of a `Teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `SlackWebhookUrl`.
+        /// </summary>
+        public Input<string>? TeamsWebhookUrl
+        {
+            get => _teamsWebhookUrl;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _teamsWebhookUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
 

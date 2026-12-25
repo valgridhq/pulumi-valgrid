@@ -512,8 +512,8 @@ github.com/uber/jaeger-lib v2.4.1+incompatible h1:td4jdvLcExb4cBISKIpHuGoVXh+dVK
 github.com/uber/jaeger-lib v2.4.1+incompatible/go.mod h1:ComeNDZlWwrWnDv8aPp0Ba6+uUTzImX/AauajbLI56U=
 github.com/ulikunitz/xz v0.5.15 h1:9DNdB5s+SgV3bQ2ApL10xRc35ck0DuIX/isZvIk+ubY=
 github.com/ulikunitz/xz v0.5.15/go.mod h1:nbz6k7qbPmH4IRqmfOplQw/tblSgqTqBwxkY0oWt/14=
-github.com/valgridhq/terraform-provider-valgrid v0.2.1 h1:X2ETEHaXw/TbIXVw1OhAFWrbChP/je2rXZ/gzzMVTPE=
-github.com/valgridhq/terraform-provider-valgrid v0.2.1/go.mod h1:l93ZnCS1IwP08JdQQSK+f5tGhxzTbcCYSmu8U+F4Xno=
+github.com/valgridhq/terraform-provider-valgrid v0.3.0 h1:q/DYAR1bqDKgDHhTIstCZR1fGOYtWoCr3NzihL4N+N8=
+github.com/valgridhq/terraform-provider-valgrid v0.3.0/go.mod h1:l93ZnCS1IwP08JdQQSK+f5tGhxzTbcCYSmu8U+F4Xno=
 github.com/vbauerster/cupwriter v0.0.4 h1:9sBPe0uXWLZuWQU5lqVbhyFlxX6c09asST/YfatFAys=
 github.com/vbauerster/cupwriter v0.0.4/go.mod h1:IFyzS6Xis5dnBH/rdAhrnuzg3c+KkUqEN6yE8lhJlDw=
 github.com/vbauerster/mpb/v8 v8.15.2 h1:hyIM0fSQn98i/9jz9Z0dpqhXQoSssgDN+6yXDidAx9k=

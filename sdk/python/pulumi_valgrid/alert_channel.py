@@ -24,16 +24,20 @@ class AlertChannelArgs:
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None):
+                 pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a AlertChannel resource.
 
-        :param pulumi.Input[_builtins.str] kind: `email` or `slack`.
+        :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
         :param pulumi.Input[_builtins.str] email: Address of an `email` channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
+        :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
         """
         pulumi.set(__self__, "kind", kind)
         pulumi.set(__self__, "name", name)
@@ -43,14 +47,18 @@ class AlertChannelArgs:
             pulumi.set(__self__, "enabled", enabled)
         if namespace_ids is not None:
             pulumi.set(__self__, "namespace_ids", namespace_ids)
+        if pagerduty_integration_key is not None:
+            pulumi.set(__self__, "pagerduty_integration_key", pagerduty_integration_key)
         if slack_webhook_url is not None:
             pulumi.set(__self__, "slack_webhook_url", slack_webhook_url)
+        if teams_webhook_url is not None:
+            pulumi.set(__self__, "teams_webhook_url", teams_webhook_url)
 
     @_builtins.property
     @pulumi.getter
     def kind(self) -> pulumi.Input[_builtins.str]:
         """
-        `email` or `slack`.
+        `email`, `slack`, `teams` or `pagerduty`.
         """
         return pulumi.get(self, "kind")
 
@@ -107,6 +115,18 @@ class AlertChannelArgs:
         pulumi.set(self, "namespace_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="pagerdutyIntegrationKey")
+    def pagerduty_integration_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "pagerduty_integration_key")
+
+    @pagerduty_integration_key.setter
+    def pagerduty_integration_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pagerduty_integration_key", value)
+
+    @_builtins.property
     @pulumi.getter(name="slackWebhookUrl")
     def slack_webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -118,6 +138,18 @@ class AlertChannelArgs:
     def slack_webhook_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slack_webhook_url", value)
 
+    @_builtins.property
+    @pulumi.getter(name="teamsWebhookUrl")
+    def teams_webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "teams_webhook_url")
+
+    @teams_webhook_url.setter
+    def teams_webhook_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "teams_webhook_url", value)
+
 
 @pulumi.input_type
 class _AlertChannelState:
@@ -127,18 +159,26 @@ class _AlertChannelState:
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 pagerduty_key_hint: pulumi.Input[Optional[_builtins.str]] = None,
                  slack_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
-                 slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None):
+                 slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 teams_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
+                 teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering AlertChannel resources.
 
         :param pulumi.Input[_builtins.str] email: Address of an `email` channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
-        :param pulumi.Input[_builtins.str] kind: `email` or `slack`.
+        :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
+        :param pulumi.Input[_builtins.str] pagerduty_key_hint: The last characters of the PagerDuty integration key.
         :param pulumi.Input[_builtins.str] slack_webhook_hint: The last characters of the Slack webhook URL.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
+        :param pulumi.Input[_builtins.str] teams_webhook_hint: The last characters of the Teams webhook URL.
+        :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
         """
         if email is not None:
             pulumi.set(__self__, "email", email)
@@ -150,10 +190,18 @@ class _AlertChannelState:
             pulumi.set(__self__, "name", name)
         if namespace_ids is not None:
             pulumi.set(__self__, "namespace_ids", namespace_ids)
+        if pagerduty_integration_key is not None:
+            pulumi.set(__self__, "pagerduty_integration_key", pagerduty_integration_key)
+        if pagerduty_key_hint is not None:
+            pulumi.set(__self__, "pagerduty_key_hint", pagerduty_key_hint)
         if slack_webhook_hint is not None:
             pulumi.set(__self__, "slack_webhook_hint", slack_webhook_hint)
         if slack_webhook_url is not None:
             pulumi.set(__self__, "slack_webhook_url", slack_webhook_url)
+        if teams_webhook_hint is not None:
+            pulumi.set(__self__, "teams_webhook_hint", teams_webhook_hint)
+        if teams_webhook_url is not None:
+            pulumi.set(__self__, "teams_webhook_url", teams_webhook_url)
 
     @_builtins.property
     @pulumi.getter
@@ -183,7 +231,7 @@ class _AlertChannelState:
     @pulumi.getter
     def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `email` or `slack`.
+        `email`, `slack`, `teams` or `pagerduty`.
         """
         return pulumi.get(self, "kind")
 
@@ -216,6 +264,30 @@ class _AlertChannelState:
         pulumi.set(self, "namespace_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="pagerdutyIntegrationKey")
+    def pagerduty_integration_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "pagerduty_integration_key")
+
+    @pagerduty_integration_key.setter
+    def pagerduty_integration_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pagerduty_integration_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pagerdutyKeyHint")
+    def pagerduty_key_hint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The last characters of the PagerDuty integration key.
+        """
+        return pulumi.get(self, "pagerduty_key_hint")
+
+    @pagerduty_key_hint.setter
+    def pagerduty_key_hint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pagerduty_key_hint", value)
+
+    @_builtins.property
     @pulumi.getter(name="slackWebhookHint")
     def slack_webhook_hint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -239,6 +311,30 @@ class _AlertChannelState:
     def slack_webhook_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slack_webhook_url", value)
 
+    @_builtins.property
+    @pulumi.getter(name="teamsWebhookHint")
+    def teams_webhook_hint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The last characters of the Teams webhook URL.
+        """
+        return pulumi.get(self, "teams_webhook_hint")
+
+    @teams_webhook_hint.setter
+    def teams_webhook_hint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "teams_webhook_hint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamsWebhookUrl")
+    def teams_webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "teams_webhook_url")
+
+    @teams_webhook_url.setter
+    def teams_webhook_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "teams_webhook_url", value)
+
 
 @pulumi.type_token("valgrid:index/alertChannel:AlertChannel")
 class AlertChannel(pulumi.CustomResource):
@@ -251,10 +347,12 @@ class AlertChannel(pulumi.CustomResource):
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
                  slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address or a Slack channel, besides the owners and admins who get them by email. Slack channels need the Pro plan or higher. Changing the kind, address or webhook creates a new channel.
+        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
 
         ## Example Usage
 
@@ -274,14 +372,24 @@ class AlertChannel(pulumi.CustomResource):
             kind="slack",
             name="#dns-ops",
             slack_webhook_url=slack_webhook_url)
+        teams_webhook_url = config.require("teamsWebhookUrl")
+        noc = valgrid.AlertChannel("noc",
+            kind="teams",
+            name="NOC team",
+            teams_webhook_url=teams_webhook_url)
+        pagerduty_integration_key = config.require("pagerdutyIntegrationKey")
+        pager = valgrid.AlertChannel("pager",
+            kind="pagerduty",
+            name="DNS on-call",
+            pagerduty_integration_key=pagerduty_integration_key)
         ```
 
         ## Import
 
         The `pulumi import` command can be used, for example:
 
-        The Slack webhook URL is never returned: after importing a Slack channel,
-        the URL in your configuration is stored as is.
+        Webhook URLs and keys are never returned: after importing a channel that has
+        one, the value in your configuration is stored as is.
 
         ```sh
         $ pulumi import valgrid:index/alertChannel:AlertChannel ops 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07
@@ -292,10 +400,12 @@ class AlertChannel(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] email: Address of an `email` channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
-        :param pulumi.Input[_builtins.str] kind: `email` or `slack`.
+        :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
+        :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
         """
         ...
     @overload
@@ -304,7 +414,7 @@ class AlertChannel(pulumi.CustomResource):
                  args: AlertChannelArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address or a Slack channel, besides the owners and admins who get them by email. Slack channels need the Pro plan or higher. Changing the kind, address or webhook creates a new channel.
+        Sends agent health alerts (an agent stopped checking in, failed to apply its configuration, or fell behind) to an email address, a Slack channel, a Microsoft Teams channel or a PagerDuty service, besides the owners and admins who get them by email. All but email need the Pro plan or higher. Changing the kind, address, webhook or key creates a new channel.
 
         ## Example Usage
 
@@ -324,14 +434,24 @@ class AlertChannel(pulumi.CustomResource):
             kind="slack",
             name="#dns-ops",
             slack_webhook_url=slack_webhook_url)
+        teams_webhook_url = config.require("teamsWebhookUrl")
+        noc = valgrid.AlertChannel("noc",
+            kind="teams",
+            name="NOC team",
+            teams_webhook_url=teams_webhook_url)
+        pagerduty_integration_key = config.require("pagerdutyIntegrationKey")
+        pager = valgrid.AlertChannel("pager",
+            kind="pagerduty",
+            name="DNS on-call",
+            pagerduty_integration_key=pagerduty_integration_key)
         ```
 
         ## Import
 
         The `pulumi import` command can be used, for example:
 
-        The Slack webhook URL is never returned: after importing a Slack channel,
-        the URL in your configuration is stored as is.
+        Webhook URLs and keys are never returned: after importing a channel that has
+        one, the value in your configuration is stored as is.
 
         ```sh
         $ pulumi import valgrid:index/alertChannel:AlertChannel ops 0193b7e4-6f1a-7c2e-9d4b-5a6c7d8e9f07
@@ -358,7 +478,9 @@ class AlertChannel(pulumi.CustomResource):
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
                  slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -377,9 +499,13 @@ class AlertChannel(pulumi.CustomResource):
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["namespace_ids"] = namespace_ids
+            __props__.__dict__["pagerduty_integration_key"] = None if pagerduty_integration_key is None else pulumi.Output.secret(pagerduty_integration_key)
             __props__.__dict__["slack_webhook_url"] = None if slack_webhook_url is None else pulumi.Output.secret(slack_webhook_url)
+            __props__.__dict__["teams_webhook_url"] = None if teams_webhook_url is None else pulumi.Output.secret(teams_webhook_url)
+            __props__.__dict__["pagerduty_key_hint"] = None
             __props__.__dict__["slack_webhook_hint"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["slackWebhookUrl"])
+            __props__.__dict__["teams_webhook_hint"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["pagerdutyIntegrationKey", "slackWebhookUrl", "teamsWebhookUrl"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AlertChannel, __self__).__init__(
             'valgrid:index/alertChannel:AlertChannel',
@@ -396,8 +522,12 @@ class AlertChannel(pulumi.CustomResource):
             kind: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
+            pagerduty_key_hint: pulumi.Input[Optional[_builtins.str]] = None,
             slack_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
-            slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'AlertChannel':
+            slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+            teams_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
+            teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'AlertChannel':
         """
         Get an existing AlertChannel resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -407,11 +537,15 @@ class AlertChannel(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] email: Address of an `email` channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether the channel gets alerts. Defaults to true.
-        :param pulumi.Input[_builtins.str] kind: `email` or `slack`.
+        :param pulumi.Input[_builtins.str] kind: `email`, `slack`, `teams` or `pagerduty`.
         :param pulumi.Input[_builtins.str] name: Channel name, such as `On-call`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespace_ids: Namespaces whose agents the channel alerts about. Empty (the default) means every namespace.
+        :param pulumi.Input[_builtins.str] pagerduty_integration_key: Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
+        :param pulumi.Input[_builtins.str] pagerduty_key_hint: The last characters of the PagerDuty integration key.
         :param pulumi.Input[_builtins.str] slack_webhook_hint: The last characters of the Slack webhook URL.
         :param pulumi.Input[_builtins.str] slack_webhook_url: Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
+        :param pulumi.Input[_builtins.str] teams_webhook_hint: The last characters of the Teams webhook URL.
+        :param pulumi.Input[_builtins.str] teams_webhook_url: Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -422,8 +556,12 @@ class AlertChannel(pulumi.CustomResource):
         __props__.__dict__["kind"] = kind
         __props__.__dict__["name"] = name
         __props__.__dict__["namespace_ids"] = namespace_ids
+        __props__.__dict__["pagerduty_integration_key"] = pagerduty_integration_key
+        __props__.__dict__["pagerduty_key_hint"] = pagerduty_key_hint
         __props__.__dict__["slack_webhook_hint"] = slack_webhook_hint
         __props__.__dict__["slack_webhook_url"] = slack_webhook_url
+        __props__.__dict__["teams_webhook_hint"] = teams_webhook_hint
+        __props__.__dict__["teams_webhook_url"] = teams_webhook_url
         return AlertChannel(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -434,16 +572,24 @@ class AlertChannel(pulumi.CustomResource):
             kind: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             namespace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pagerduty_integration_key: pulumi.Input[Optional[_builtins.str]] = None,
+            pagerduty_key_hint: pulumi.Input[Optional[_builtins.str]] = None,
             slack_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
-            slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            slack_webhook_url: pulumi.Input[Optional[_builtins.str]] = None,
+            teams_webhook_hint: pulumi.Input[Optional[_builtins.str]] = None,
+            teams_webhook_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["email"] = email
         __props__["enabled"] = enabled
         __props__["kind"] = kind
         __props__["name"] = name
         __props__["namespaceIds"] = namespace_ids
+        __props__["pagerdutyIntegrationKey"] = pagerduty_integration_key
+        __props__["pagerdutyKeyHint"] = pagerduty_key_hint
         __props__["slackWebhookHint"] = slack_webhook_hint
         __props__["slackWebhookUrl"] = slack_webhook_url
+        __props__["teamsWebhookHint"] = teams_webhook_hint
+        __props__["teamsWebhookUrl"] = teams_webhook_url
         return pulumi.runtime.exists_resource(None, 'valgrid:index/alertChannel:AlertChannel', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -466,7 +612,7 @@ class AlertChannel(pulumi.CustomResource):
     @pulumi.getter
     def kind(self) -> pulumi.Output[_builtins.str]:
         """
-        `email` or `slack`.
+        `email`, `slack`, `teams` or `pagerduty`.
         """
         return pulumi.get(self, "kind")
 
@@ -487,6 +633,22 @@ class AlertChannel(pulumi.CustomResource):
         return pulumi.get(self, "namespace_ids")
 
     @_builtins.property
+    @pulumi.getter(name="pagerdutyIntegrationKey")
+    def pagerduty_integration_key(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Integration key of the Events API V2 integration of a `pagerduty` channel's PagerDuty service. Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "pagerduty_integration_key")
+
+    @_builtins.property
+    @pulumi.getter(name="pagerdutyKeyHint")
+    def pagerduty_key_hint(self) -> pulumi.Output[_builtins.str]:
+        """
+        The last characters of the PagerDuty integration key.
+        """
+        return pulumi.get(self, "pagerduty_key_hint")
+
+    @_builtins.property
     @pulumi.getter(name="slackWebhookHint")
     def slack_webhook_hint(self) -> pulumi.Output[_builtins.str]:
         """
@@ -501,4 +663,20 @@ class AlertChannel(pulumi.CustomResource):
         Slack incoming webhook URL of a `slack` channel (`https://hooks.slack.com/services/…`). Valgrid stores it encrypted and never returns it, so Terraform keeps it in state and can't see changes made elsewhere; changing it creates a new channel. After an import, the configured URL is stored as is.
         """
         return pulumi.get(self, "slack_webhook_url")
+
+    @_builtins.property
+    @pulumi.getter(name="teamsWebhookHint")
+    def teams_webhook_hint(self) -> pulumi.Output[_builtins.str]:
+        """
+        The last characters of the Teams webhook URL.
+        """
+        return pulumi.get(self, "teams_webhook_hint")
+
+    @_builtins.property
+    @pulumi.getter(name="teamsWebhookUrl")
+    def teams_webhook_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Webhook URL of the Microsoft Teams workflow of a `teams` channel (`https://….environment.api.powerplatform.com/…`). Stored and replaced like `slack_webhook_url`.
+        """
+        return pulumi.get(self, "teams_webhook_url")
 

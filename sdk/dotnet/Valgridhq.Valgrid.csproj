@@ -9,7 +9,7 @@
     <PackageProjectUrl>https://valgrid.io</PackageProjectUrl>
     <RepositoryUrl>https://github.com/valgridhq/pulumi-valgrid</RepositoryUrl>
     <PackageIcon>logo.png</PackageIcon>
-    <Version>0.2.1</Version>
+    <Version>0.3.0</Version>
 
     <TargetFramework>net6.0</TargetFramework>
     <Nullable>enable</Nullable>
