@@ -47,7 +47,7 @@ class CheckFailover(dict):
                  switch_back: Optional[_builtins.str] = None):
         """
         :param _builtins.str mode: `leave_out` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backup_address` while every address of the name fails.
-        :param _builtins.str backup_address: IP address to answer with. Required for `backup`.
+        :param _builtins.str backup_address: IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
         :param _builtins.str switch_back: When the name goes back to its own addresses once they work again: `after_5_checks` (the default), `after_15_minutes`, `after_1_hour`, or `never` until someone does it.
         """
         pulumi.set(__self__, "mode", mode)
@@ -68,7 +68,7 @@ class CheckFailover(dict):
     @pulumi.getter(name="backupAddress")
     def backup_address(self) -> Optional[_builtins.str]:
         """
-        IP address to answer with. Required for `backup`.
+        IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
         """
         return pulumi.get(self, "backup_address")
 

@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 
 export interface CheckFailover {
     /**
-     * IP address to answer with. Required for `backup`.
+     * IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
      */
     backupAddress?: string;
     /**

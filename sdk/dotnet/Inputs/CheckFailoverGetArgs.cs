@@ -14,7 +14,7 @@ namespace Valgridhq.Valgrid.Inputs
     public sealed class CheckFailoverGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IP address to answer with. Required for `Backup`.
+        /// IP address or full hostname to answer with. Required for `Backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
         /// </summary>
         [Input("backupAddress")]
         public Input<string>? BackupAddress { get; set; }

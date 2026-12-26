@@ -79,7 +79,7 @@
             "properties": {
                 "backupAddress": {
                     "type": "string",
-                    "description": "IP address to answer with. Required for \u003cspan pulumi-lang-nodejs=\"`backup`\" pulumi-lang-dotnet=\"`Backup`\" pulumi-lang-go=\"`backup`\" pulumi-lang-python=\"`backup`\" pulumi-lang-yaml=\"`backup`\" pulumi-lang-java=\"`backup`\" pulumi-lang-hcl=\"`backup`\"\u003e`backup`\u003c/span\u003e.\n"
+                    "description": "IP address or full hostname to answer with. Required for \u003cspan pulumi-lang-nodejs=\"`backup`\" pulumi-lang-dotnet=\"`Backup`\" pulumi-lang-go=\"`backup`\" pulumi-lang-python=\"`backup`\" pulumi-lang-yaml=\"`backup`\" pulumi-lang-java=\"`backup`\" pulumi-lang-hcl=\"`backup`\"\u003e`backup`\u003c/span\u003e. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.\n"
                 },
                 "mode": {
                     "type": "string",

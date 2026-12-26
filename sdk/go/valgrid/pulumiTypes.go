@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type CheckFailover struct {
-	// IP address to answer with. Required for `backup`.
+	// IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
 	BackupAddress *string `pulumi:"backupAddress"`
 	// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
 	Mode string `pulumi:"mode"`
@@ -34,7 +34,7 @@ type CheckFailoverInput interface {
 }
 
 type CheckFailoverArgs struct {
-	// IP address to answer with. Required for `backup`.
+	// IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
 	BackupAddress pulumi.StringPtrInput `pulumi:"backupAddress"`
 	// `leaveOut` leaves the addresses that fail out of the answer, for a name with two or more. `backup` answers with `backupAddress` while every address of the name fails.
 	Mode pulumi.StringInput `pulumi:"mode"`
@@ -119,7 +119,7 @@ func (o CheckFailoverOutput) ToCheckFailoverPtrOutputWithContext(ctx context.Con
 	}).(CheckFailoverPtrOutput)
 }
 
-// IP address to answer with. Required for `backup`.
+// IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
 func (o CheckFailoverOutput) BackupAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckFailover) *string { return v.BackupAddress }).(pulumi.StringPtrOutput)
 }
@@ -158,7 +158,7 @@ func (o CheckFailoverPtrOutput) Elem() CheckFailoverOutput {
 	}).(CheckFailoverOutput)
 }
 
-// IP address to answer with. Required for `backup`.
+// IP address or full hostname to answer with. Required for `backup`. With a hostname the name answers with a CNAME to it, so it can't be a zone's own name or have records other than A and AAAA.
 func (o CheckFailoverPtrOutput) BackupAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckFailover) *string {
 		if v == nil {
